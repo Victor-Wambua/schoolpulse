@@ -1,0 +1,26 @@
+# Decisions
+
+Binding product decisions from the founder brief (1 to 6), then engineering decisions made during the build.
+
+## Founder decisions
+
+1. **OECD PISA 2025 note is not cited.** The design research could not read the note (HTTP 403, not bypassed). The brief's claims about resource or staff shortages, bullying and attendance are therefore unverified. They appear nowhere in the app or the docs as fact. Someone must read the note in a normal browser before any use in marketing.
+2. **Assessment bands are configurable, never "official".** The CBC/KNEC grading could only be confirmed from a secondary press explainer whose percentage ranges overlap. The app ships a per-school scheme (labels, lower bounds, weights; versioned) with the default named "Example scheme - verify against official KNEC/KICD documents before use". Setup shows a warning while the example scheme is in use, reports print the scheme name and version, and the editor rejects overlapping or gap-leaving bands. See `app/Services/GradingScheme.php` and `tests/Unit/GradingSchemeTest.php`.
+3. **No NEMIS/KEMIS integration exists or is claimed.** Exchange is CSV only (`docs/CSV-FORMATS.md`). An optional free-text "UPI reference" field exists on a learner; nothing validates or syncs it.
+4. **"May need support" rules are transparent, per-school and versioned.** Six rules (R1 to R6), pure functions of the data (`app/Services/Rules/RuleEngine.php`). Each flag stores rule id, rule version, parameter snapshot, data points, threshold text and computed-at. Shipped thresholds are examples, not research-validated; the Rules screen says so and marks them "example thresholds" until a school saves its own version. Flags can be dismissed with a reason (a dismissal stays until new evidence changes the evidence key). No child is auto-labelled, ranked or sanctioned. There is no per-learner ordering by score anywhere: lists are ordered by admission number, review lists by rule then admission number, class/subject/cohort views are aggregates and hide groups under 5 learners. Tests assert the absence of rank wording and the ordering.
+5. **AI assistance is deterministic first.** `DraftGenerator` fills a fixed template from the data and lists every source. An `LlmAdapter` interface exists but is default-off, has no implementation shipped, is never called by the app or tests (a fake adapter is used in tests), and builds prompts from de-identified aggregates (pseudonym "Learner A", no names, ids, dates, school). Every draft is marked "Draft for teacher review", requires explicit acceptance, is logged, and guardian messages need a second "Approve and send" step that is blocked without guardian consent. `OutputGuard` rejects ranking, labelling, prediction and sanction language from any generator or from edited text.
+6. **Synthetic children only, and a go-live gate.** Seed data uses invented first names with a last-name initial and no photos. `APP_MODE=production` refuses to boot unless all of `GOLIVE_LEGAL_REVIEW`, `GOLIVE_GUARDIAN_CONSENT_PROCESS`, `GOLIVE_DPO_APPOINTED`, `GOLIVE_RETENTION_APPROVED`, `GOLIVE_PENTEST` are true (tested with a real boot). See `docs/GO-LIVE-GATE.md`.
+
+## Engineering decisions
+
+- **Stack:** Laravel 13 on PHP 8.4, SQLite for dev/test, Postgres-portable migrations (no raw SQL beyond `lower(... ) like`), Blade plus vanilla JS built with Vite (no CDN), Pest, Pint, Larastan. Rationale in `docs/ARCHITECTURE.md`. No deviation from the recommended stack.
+- **One role per user.** "Class teacher" and "subject teacher" are derived from assignments (`class_teachers`, `subject_assignments`) on the single `teacher` role. Roles: platform_admin, school_admin (DPO contact), head, deputy, teacher, case_manager (counsellor), guardian, auditor.
+- **Tenancy:** one global scope (`BelongsToSchool` + `SchoolScope`) on every school table, a fail-closed `Tenant` holder, and a test that enumerates every table with a `school_id` column.
+- **Opaque ids in URLs:** learners, cases, flags, notes, drafts and documents use ULID public ids; no name or admission number appears in a URL, title or notification.
+- **Sensitive field encryption:** notes, case actions, import reports, TOTP secrets and uploaded documents are encrypted with the application key. Learner names, marks and attendance are NOT field-encrypted (needed for queries); protect them with database/disk encryption in deployment.
+- **Guardian notices contain no child name or detail**; they only say an update is ready after sign-in. Email and SMS are sandbox: messages are written to the message log; SMS is an interface with a null gateway that records "blocked: no provider".
+- **Reports:** learner-level reports need a purpose and are access-logged; each carries a sha256 stamp over parameters, rows, grading-scheme version and rule versions (excludes time) so a re-run is verifiable.
+- **Behaviour indicator (design phase 2) is out of scope**, as the design deferred it.
+- **PDF export is not built;** print stylesheet and CSV are provided.
+- **Kiswahili strings are drafts** and flagged in the UI.
+- **Coverage percentages are not reported:** no coverage driver (pcov/xdebug) is installed and system extensions must not be installed.

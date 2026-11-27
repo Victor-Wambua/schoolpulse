@@ -1,0 +1,46 @@
+# CI definition for SchoolPulse. NOT pushed or executed anywhere yet (no GitHub repository exists).
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, sodium, gd, fileinfo, zip
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+      - run: composer lint
+      - run: composer analyse
+      - run: composer test
+      - run: composer audit
+      - run: npm audit --audit-level=high
+  e2e:
+    runs-on: ubuntu-latest
+    needs: php
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, sodium, gd, fileinfo, zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: npm ci && npm run build
+      - run: cd tools && npm ci && npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y sqlite3
+      - name: Browser journeys (uses the bundled Playwright; set CHROMIUM path if different)
+        run: node e2e/run.mjs

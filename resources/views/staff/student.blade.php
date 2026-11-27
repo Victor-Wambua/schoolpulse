@@ -20,7 +20,7 @@
   <p class="small muted">Bands come from the school's scheme: <b>{{ $scheme->name }}</b>@if($scheme->is_example) (example only, not official)@endif. Shows trends, not ranks.</p></div>
 </div>
 @if($subject)
-<div class="card"><div class="row sp"><h2>Results over time</h2><form method="get"><label class="sr" for="sub">Subject</label><select id="sub" name="subject" class="sel-inline" onchange="this.form.submit()">@foreach(array_keys($series) as $n)<option @selected($n === $subject)>{{ $n }}</option>@endforeach</select></form></div>
+<div class="card"><div class="row sp"><h2>Results over time</h2><form method="get"><label class="sr" for="sub">Subject</label><select id="sub" name="subject" class="sel-inline" data-autosubmit>@foreach(array_keys($series) as $n)<option @selected($n === $subject)>{{ $n }}</option>@endforeach</select></form></div>
 @php($pts = $series[$subject] ?? [])
 @if(count($pts) > 1)
 <svg class="chart" viewBox="0 0 600 200" width="100%" role="img" aria-label="{{ $subject }} results over time, {{ count($pts) }} results"><line x1="30" y1="170" x2="590" y2="170" stroke="var(--chart-grid)"/><line x1="30" y1="10" x2="30" y2="170" stroke="var(--chart-grid)"/><text x="2" y="14">100</text><text x="8" y="174">0</text>

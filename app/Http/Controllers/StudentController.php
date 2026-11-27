@@ -32,7 +32,10 @@ class StudentController extends Controller
         $this->staff($r);
         $q = trim((string) $r->query('q', ''));
         $students = StudentAccess::visible($r->user())->with('currentEnrolment.schoolClass')
-            ->when($q !== '', fn ($b) => $b->where(fn ($w) => $w->where('admission_no', 'like', '%'.addcslashes($q, '%_\\').'%')->orWhere('first_name', 'like', '%'.addcslashes($q, '%_\\').'%')->orWhere('last_name', 'like', '%'.addcslashes($q, '%_\\').'%')))
+            ->when($q !== '', function ($b) use ($q) {
+                $like = '%'.mb_strtolower(addcslashes($q, '%_\\')).'%'; // lower() on both sides keeps this case-insensitive on SQLite and Postgres
+                $b->where(fn ($w) => $w->whereRaw('lower(admission_no) like ?', [$like])->orWhereRaw('lower(first_name) like ?', [$like])->orWhereRaw('lower(last_name) like ?', [$like]));
+            })
             ->orderBy('admission_no')->limit(100)->get();
         AccessLogger::record($r->user(), null, 'students.listed');
 

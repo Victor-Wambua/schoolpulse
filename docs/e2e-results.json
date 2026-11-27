@@ -1,0 +1,303 @@
+{
+ "ran_at": "2026-11-27T12:52:54.695Z",
+ "passed": 59,
+ "failed": 0,
+ "results": [
+  {
+   "name": "teacher (phone): signs in with password + TOTP and lands on Today",
+   "pass": true,
+   "info": "http://127.0.0.1:4440/today"
+  },
+  {
+   "name": "mobile: no horizontal page scroll on Today",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "mobile: bottom tab bar visible, sidebar hidden",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: no horizontal page scroll on Attendance",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "attendance: live counts update (1 late, 1 absent)",
+   "pass": true,
+   "info": "22 present · 1 late · 1 absent"
+  },
+  {
+   "name": "attendance: register taken and submitted in under 30 s (phone viewport, scripted taps)",
+   "pass": true,
+   "info": "0.46 s"
+  },
+  {
+   "name": "attendance: confirmation mentions guardian consent rule",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "attendance: persisted in the database",
+   "pass": true,
+   "info": "2"
+  },
+  {
+   "name": "mobile: no horizontal page scroll on Marks grid",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "marks: out-of-range value shows an inline error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "marks: Enter moves to the next learner",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "marks: submitted; flags recalculated message shown",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: no horizontal page scroll on To review",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "flag appears for the learner with the rule, data points and threshold explanation",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "flag wording: \"May need support\", never \"at risk\"",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "dismissal: \"Other\" with <5 characters is refused",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "dismissal: with a reason it is recorded and removed from the list",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "dismissal recorded with reason in the database",
+   "pass": true,
+   "info": "dismissed|Data error|1"
+  },
+  {
+   "name": "object-level scope: teacher opening another class learner gets 403 \"Access denied\"",
+   "pass": true,
+   "info": "403 01M8EH160EC0EQ32XF7Y9QWEFX Teacher\nKilele Junior School (fictional)\nSettings\nSign out\nAccess denied\n\nThis learner is not in your classes.\n\nThe attempt has been logged. If you have a legitimate reason to open this record (for ex"
+  },
+  {
+   "name": "denied page does not reveal the learner name or number",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "break-glass: with a recorded reason the record opens and a warning explains it is reviewed",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "break-glass recorded in the access log",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "counsellor: signs in with TOTP",
+   "pass": true,
+   "info": "http://127.0.0.1:4440/review"
+  },
+  {
+   "name": "counsellor sees the flag raised by the marks entry",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "case opened with goal, owner and a first review date",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "case: action recorded on the timeline",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "case: review date changed",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "case closure: the form also blocks a short reason in the browser",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "case closure: reason shorter than 15 characters is refused",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "case closed with outcome and documented reason; remains readable",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "closed case is read-only (no action form)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "counsellor reads the restricted safeguarding note",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "guardian: signs in without TOTP and lands on the family home",
+   "pass": true,
+   "info": "http://127.0.0.1:4440/family/home"
+  },
+  {
+   "name": "mobile: no horizontal page scroll on Guardian home",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "guardian: sees own child by first name only",
+   "pass": true,
+   "info": "Imani"
+  },
+  {
+   "name": "guardian progress: bands in plain words, no rank, no rule flags",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: no horizontal page scroll on Permissions",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "guardian cross-child denial: another child by id returns 404",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "guardian cannot open the staff learner record (403)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "guardian cannot open /review",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "guardian cannot open /cases",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "guardian cannot open /reports",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "guardian cannot open /privacy/log",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "guardian: Kiswahili view flags the draft translation as needing native review",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "head: lands on dashboard",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "dashboard: aggregates only, no learner names",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "rules: preview shows effect without saving",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "reports: CSV download carries the reproducibility checksum",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "setup: grading scheme is labelled as an example, not official",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "DPO: access log lists the break-glass entry with its reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "DPO: access log shows admission numbers, not learner names",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "DPO cannot open learner records",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: no horizontal page scroll on Login",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "mobile: no horizontal page scroll on student",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "mobile: no horizontal page scroll on cases",
+   "pass": true,
+   "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "CSRF: a POST without a token is rejected (419)",
+   "pass": true,
+   "info": "419"
+  },
+  {
+   "name": "headers: CSP and X-Frame-Options present, no external hosts in CSP",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "health endpoint responds",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "no console errors in any browser session",
+   "pass": true,
+   "info": ""
+  }
+ ],
+ "console_errors": []
+}

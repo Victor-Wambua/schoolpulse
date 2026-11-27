@@ -99,3 +99,7 @@ if (grid) {
   });
   summary();
 }
+
+// no inline handlers (strict CSP): auto-submit selects and dates, and print buttons
+$$('[data-autosubmit]').forEach((el) => el.addEventListener('change', () => el.form.submit()));
+$$('[data-print]').forEach((el) => el.addEventListener('click', () => window.print()));

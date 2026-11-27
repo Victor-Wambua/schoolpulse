@@ -2,7 +2,7 @@
 @section('title', 'Report')
 @section('content')
 <div class="page-h"><h1>{{ $rep['title'] }}</h1><p>{{ $rep['stamp']['term'] }} · Synthetic demonstration data</p></div>
-<div class="row no-print" style="margin-bottom:12px"><button class="btn" type="button" onclick="window.print()">Print</button><a class="btn" href="{{ route('reports.run', array_merge($query, ['format'=>'csv'])) }}">Download CSV</a></div>
+<div class="row no-print" style="margin-bottom:12px"><button class="btn" type="button" data-print>Print</button><a class="btn" href="{{ route('reports.run', array_merge($query, ['format'=>'csv'])) }}">Download CSV</a></div>
 <div class="card"><div class="tbl-wrap"><table class="num"><thead><tr>@foreach($rep['columns'] as $c)<th>{{ $c }}</th>@endforeach</tr></thead><tbody>
 @forelse($rep['rows'] as $row)<tr>@foreach($row as $i => $v)<td class="{{ $i ? 'n' : '' }}">{{ $v }}</td>@endforeach</tr>@empty<tr><td colspan="{{ count($rep['columns']) }}" class="muted">No data for these parameters.</td></tr>@endforelse</tbody></table></div>
 @foreach($rep['notes'] as $n)<p class="small muted">{{ $n }}</p>@endforeach

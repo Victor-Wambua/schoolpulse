@@ -1,0 +1,11 @@
+.git
+node_modules
+vendor
+tools
+design
+e2e
+tests
+database/*.sqlite
+storage/logs/*
+storage/framework/cache/data/*
+.env

@@ -11,7 +11,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="banner" role="note">
-  <span>Synthetic demonstration data · Fictional school · Not for real children's records · Mode: {{ config('schoolpulse.mode') }}</span>
+  <span class="long">Synthetic demonstration data · Fictional school · Not for real children's records · Mode: {{ config('schoolpulse.mode') }}</span><span class="short">Synthetic data · Fictional school · {{ config('schoolpulse.mode') }}</span>
 </div>
 @auth
 @php($nav = \App\Support\Nav::items(auth()->user()))
@@ -26,7 +26,7 @@
   </aside>
   <main class="main" id="main">
     <div class="top">
-      <div class="who small muted">{{ auth()->user()->roleLabel() }}@if(auth()->user()->school) · {{ auth()->user()->school->name }}@endif</div>
+      <div class="row" style="gap:8px"><span class="chip brand">{{ auth()->user()->roleLabel() }}</span>@if(auth()->user()->school)<span class="chip">{{ auth()->user()->school->name }} (fictional)</span>@endif</div>
       <div class="row" style="gap:8px">
         <a class="btn sm ghost" href="{{ route('settings') }}">Settings</a>
         <form method="post" action="{{ route('logout') }}">@csrf<button class="btn sm ghost" type="submit">Sign out</button></form>

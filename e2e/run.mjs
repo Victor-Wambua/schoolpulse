@@ -13,7 +13,8 @@ const DB = path.join(root, 'database', 'e2e.sqlite');
 const SHOTS = path.join(root, 'docs', 'screenshots');
 const PW = process.env.DEMO_PASSWORD || 'demo-only-change-me-12';
 const env = { ...process.env, DB_CONNECTION: 'sqlite', DB_DATABASE: DB, APP_ENV: 'local', APP_MODE: 'demo', APP_URL: BASE, SESSION_DRIVER: 'file', CACHE_STORE: 'file', DEMO_PASSWORD: PW, PHP_CLI_SERVER_WORKERS: '4' };
-const exe = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const macCache = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const exe = process.env.CHROMIUM || (fs.existsSync(macCache) ? macCache : chromium.executablePath());
 
 const results = [];
 const consoleErrors = [];

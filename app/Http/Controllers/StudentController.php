@@ -98,7 +98,7 @@ class StudentController extends Controller
             'rows' => $rows, 'scheme' => $bands, 'series' => $series, 'subject' => $subject,
             'flags' => Flag::where('student_id', $student->id)->where('status', 'open')->get(), 'cases' => $student->interventions()->with('owner')->orderByDesc('id')->get(),
             'notes' => $notes, 'canRestricted' => fn ($n) => StudentAccess::canSeeRestrictedNotes($u, $student, $n),
-            'docs' => Document::where('student_id', $student->id)->get()->filter(fn ($d) => $d->restricted ? StudentAccess::canSeeRestrictedNotes($u, $student) : true),
+            'docs' => Document::where('student_id', $student->id)->get()->filter(fn ($d) => $d->restricted ? (StudentAccess::canSeeRestrictedNotes($u, $student) || $d->uploaded_by === $u->id) : true),
             'canWrite' => StudentAccess::canWriteNotes($u, $student), 'links' => $student->guardianLinks()->get(),
             'partialMarks' => $allowed !== null,
         ]);
@@ -144,6 +144,7 @@ class StudentController extends Controller
     {
         abort_unless($draft->user_id === $r->user()->id, 403);
         abort_unless(StudentAccess::canViewRecord($r->user(), $draft->student), 403);
+        AccessLogger::record($r->user(), $draft->student, 'ai_draft.viewed');
 
         return view('staff.draft', ['d' => $draft, 'student' => $draft->student]);
     }
@@ -181,7 +182,7 @@ class StudentController extends Controller
     {
         $s = $document->student;
         $u = $r->user();
-        $ok = $document->restricted ? StudentAccess::canSeeRestrictedNotes($u, $s) : StudentAccess::canViewRecord($u, $s);
+        $ok = $document->restricted ? (StudentAccess::canSeeRestrictedNotes($u, $s) || $document->uploaded_by === $u->id) : StudentAccess::canViewRecord($u, $s);
         if (! $ok) {
             AccessLogger::record($u, $s, 'document.denied', null, false, true);
             abort(403);

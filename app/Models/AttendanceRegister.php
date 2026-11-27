@@ -15,7 +15,7 @@ class AttendanceRegister extends Model
 
     protected function casts(): array
     {
-        return ['date'=>'date','submitted_at'=>'datetime'];
+        return ['date'=>'date:Y-m-d','submitted_at'=>'datetime'];
     }
 
     public function records(): HasMany

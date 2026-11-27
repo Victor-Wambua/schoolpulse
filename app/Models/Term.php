@@ -15,7 +15,7 @@ class Term extends Model
 
     protected function casts(): array
     {
-        return ['starts_on'=>'date','ends_on'=>'date'];
+        return ['starts_on'=>'date:Y-m-d','ends_on'=>'date:Y-m-d'];
     }
 
     public function year(): BelongsTo

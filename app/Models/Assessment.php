@@ -15,7 +15,7 @@ class Assessment extends Model
 
     protected function casts(): array
     {
-        return ['held_on'=>'date','submitted_at'=>'datetime','max_score'=>'float'];
+        return ['held_on'=>'date:Y-m-d','submitted_at'=>'datetime','max_score'=>'float'];
     }
 
     public function subject(): BelongsTo

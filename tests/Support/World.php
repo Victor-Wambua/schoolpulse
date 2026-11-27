@@ -123,4 +123,10 @@ final class World
             AttendanceRecord::create(['attendance_register_id' => $reg->id, 'student_id' => $student->id, 'status' => $codes[$i], 'date' => $day->toDateString()]);
         }
     }
+
+    /** Run a closure inside school A's (default) or B's tenant context. */
+    public function in(string $school, \Closure $fn): mixed
+    {
+        return Tenant::run($school === 'b' ? $this->b->id : $this->a->id, $fn);
+    }
 }

@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: SetTenant::class);
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: SessionPolicy::class);
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: RequireMfa::class);
+        $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: RoleGate::class);
         $middleware->redirectGuestsTo(fn () => route('login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

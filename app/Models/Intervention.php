@@ -16,7 +16,7 @@ class Intervention extends Model
 
     protected function casts(): array
     {
-        return ['review_on'=>'date','closed_at'=>'datetime','share_with_guardian'=>'boolean','last_reminded_at'=>'datetime'];
+        return ['review_on'=>'date:Y-m-d','closed_at'=>'datetime','share_with_guardian'=>'boolean','last_reminded_at'=>'datetime'];
     }
 
     public function student(): BelongsTo

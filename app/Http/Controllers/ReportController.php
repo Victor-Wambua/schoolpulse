@@ -25,9 +25,11 @@ class ReportController extends Controller
         ]);
     }
 
-    public function student(Request $r, Student $student)
+    public function student(Request $request, Student $student)
     {
-        abort_unless(ReportBuilder::allowed($r->user(), 'student') && StudentAccess::canViewRecord($r->user(), $student), 403);
+        abort_unless(ReportBuilder::allowed($request->user(), 'student') && StudentAccess::canViewRecord($request->user(), $student), 403);
+
+        AccessLogger::record($request->user(), $student, 'report.student_form');
 
         return view('staff.report-purpose', ['student' => $student, 'terms' => Term::orderByDesc('starts_on')->get()]);
     }

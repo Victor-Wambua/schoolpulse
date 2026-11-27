@@ -8,7 +8,7 @@
   <div class="tbl-wrap"><table id="markgrid" data-max="{{ $a->max_score }}"><thead><tr><th>Learner</th><th>Mark</th></tr></thead><tbody>
   @foreach($students as $s)
     <tr><td>{{ $s->label(auth()->user()) }}<br><span class="small muted">{{ $s->admission_no }}</span></td>
-    <td><input class="mark" type="text" inputmode="decimal" autocomplete="off" name="cells[{{ $s->id }}]" data-sid="{{ $s->id }}" value="{{ $cells[$s->id] }}" aria-label="Mark for {{ $s->label(auth()->user()) }} out of {{ $a->max_score }}" @if(isset($errors[$s->id])) aria-invalid="true" @endif><div class="err" id="e-{{ $s->id }}" role="alert">{{ $errors[$s->id] ?? '' }}</div></td></tr>
+    <td><input class="mark" type="text" inputmode="decimal" autocomplete="off" name="cells[{{ $s->id }}]" data-sid="{{ $s->id }}" value="{{ $cells[$s->id] }}" aria-label="Mark for {{ $s->label(auth()->user()) }} out of {{ $a->max_score }}" @if(isset($cellErrors[$s->id])) aria-invalid="true" @endif><div class="err" id="e-{{ $s->id }}" role="alert">{{ $cellErrors[$s->id] ?? '' }}</div></td></tr>
   @endforeach
   </tbody></table></div>
   <div class="stickybar"><button class="btn" type="submit" name="action" value="draft">Save draft</button><button class="btn pri" id="gsubmit" type="submit" name="action" value="submit">{{ $a->submitted_at ? 'Save corrections' : 'Submit marks' }}</button></div>

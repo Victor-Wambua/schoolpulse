@@ -54,7 +54,7 @@ class MarksController extends Controller
             $cells[$s->id] = old('cells.'.$s->id, $m ? ($m->status === 'scored' ? rtrim(rtrim(number_format($m->score, 1, '.', ''), '0'), '.') : ($m->status === 'absent' ? 'ABS' : 'EXC')) : '');
         }
 
-        return view('staff.marks-grid', ['a' => $assessment->load(['subject', 'schoolClass']), 'students' => $students, 'cells' => $cells, 'stats' => MarksService::stats($assessment), 'errors' => session('grid_errors', [])]);
+        return view('staff.marks-grid', ['a' => $assessment->load(['subject', 'schoolClass']), 'students' => $students, 'cells' => $cells, 'stats' => MarksService::stats($assessment), 'cellErrors' => session('grid_errors', [])]);
     }
 
     public function save(Request $r, Assessment $assessment)

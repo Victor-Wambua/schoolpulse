@@ -20,7 +20,7 @@ return [
     ],
 
     'llm' => [
-        'enabled' => env('SCHOOLPULSE_LLM_ENABLED', false), // default OFF
+        'enabled' => filter_var(env('SCHOOLPULSE_LLM_ENABLED', false), FILTER_VALIDATE_BOOLEAN), // default OFF
         'adapter' => null, // class-string implementing App\Services\Ai\LlmAdapter, never configured by default
     ],
 

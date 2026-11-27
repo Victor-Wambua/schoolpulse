@@ -17,4 +17,9 @@ class Document extends Model
     {
         return ['restricted'=>'boolean'];
     }
+
+    public function student(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Student::class);
+    }
 }

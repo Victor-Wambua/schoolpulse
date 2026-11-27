@@ -97,6 +97,7 @@ class CaseController extends Controller
         if ($note) {
             InterventionAction::create(['intervention_id' => $intervention->id, 'user_id' => $r->user()->id, 'kind' => 'owner_change', 'body' => implode('. ', $note)]);
         }
+        AccessLogger::record($r->user(), $intervention->student, 'case.updated');
 
         return back()->with('status', 'Case updated.');
     }

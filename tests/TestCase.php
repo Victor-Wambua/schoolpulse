@@ -27,7 +27,7 @@ abstract class TestCase extends BaseTestCase
     }
 
     /** Act as a user who has passed password and two-step sign-in. */
-    protected function as($user): static
+    public function as($user): static
     {
         return $this->actingAs($user)->withSession(['mfa_ok' => true, 'last_activity' => time()]);
     }

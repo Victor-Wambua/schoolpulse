@@ -67,6 +67,6 @@ class Student extends Model
 
     protected function casts(): array
     {
-        return ['left_on' => 'date', 'legal_hold' => 'boolean'];
+        return ['left_on' => 'date:Y-m-d', 'legal_hold' => 'boolean'];
     }
 }

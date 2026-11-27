@@ -16,6 +16,8 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token', 'mfa_secret'];
 
+    protected $attributes = ['active' => true, 'locale' => 'en', 'must_change_password' => false, 'hide_names' => false];
+
     protected function casts(): array
     {
         return [

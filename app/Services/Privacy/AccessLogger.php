@@ -5,6 +5,7 @@ namespace App\Services\Privacy;
 use App\Models\AccessLog;
 use App\Models\Student;
 use App\Models\User;
+use App\Support\Tenant;
 use Illuminate\Support\Facades\DB;
 
 final class AccessLogger
@@ -28,7 +29,7 @@ final class AccessLogger
     public static function audit(?User $u, string $action, ?string $subject = null, array $meta = []): void
     {
         DB::table('audit_events')->insert([
-            'school_id' => $u?->school_id, 'user_id' => $u?->id, 'action' => $action, 'subject' => $subject,
+            'school_id' => $u?->school_id ?? Tenant::id(), 'user_id' => $u?->id, 'action' => $action, 'subject' => $subject,
             'meta' => json_encode($meta), 'created_at' => now(),
         ]);
     }

@@ -1,0 +1,597 @@
+{
+ "passed": 118,
+ "total": 118,
+ "consoleErrors": [],
+ "results": [
+  {
+   "name": "desktop: login: invalid email error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: login: short password error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: login: privileged needs MFA",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: login: bad MFA",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: login success -> head dashboard",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: dashboard loads after skeleton",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: dashboard tab Classes",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: dashboard tab Subjects",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: dashboard tab Cohorts",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: class view has no learner names",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: rule threshold change recalculates",
+   "pass": true,
+   "info": "Would suggest 13 reviews across 92 learners -> Would suggest 58 reviews across 92 learners"
+  },
+  {
+   "name": "desktop: rule validation error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: import: needs mapping",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: import: validation lists errors (dup, >max, empty)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: import: success toast",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: report CSV downloads",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: student export needs purpose",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: head sees flags from several classes",
+   "pass": true,
+   "info": "13"
+  },
+  {
+   "name": "desktop: dismiss requires reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: dismiss removes + undo toast",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: undo restores dismissed flag",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: access log filter break-glass",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: data request advances",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: retention preview",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: attendance defaults all present",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: attendance cycle: 1 absent, 1 late",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: register submitted fast (<30s)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: marks: over-max error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: marks: Enter moves next",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: marks: submit blocked with empties",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: marks: submit success",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: teacher review: shows rule + threshold",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: student page: why + AI panel",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: AI draft shows sources + never-send text",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: guardian msg draft goes to outbox, not sent",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: no-consent guardian blocks AI message",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: unauthorised student record denied + logged",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: break-glass needs reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: break-glass logged",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: close case needs outcome+reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: case closes with documented reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: note validation",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: note saved",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: new case validation",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: new case created",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: notifications dialog",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: guardian home plain language bands",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: guardian Swahili toggle",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: guardian does not see rule flags",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: guardian message validation",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: guardian message sent",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: permission change logged",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: guardian export request",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: theme toggle",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desktop: states page",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: login: invalid email error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: login: short password error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: login: privileged needs MFA",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: login: bad MFA",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: login success -> head dashboard",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: dashboard loads after skeleton",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: dashboard tab Classes",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: dashboard tab Subjects",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: dashboard tab Cohorts",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: class view has no learner names",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: rule threshold change recalculates",
+   "pass": true,
+   "info": "Would suggest 13 reviews across 92 learners -> Would suggest 58 reviews across 92 learners"
+  },
+  {
+   "name": "mobile: rule validation error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: import: needs mapping",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: import: validation lists errors (dup, >max, empty)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: import: success toast",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: report CSV downloads",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: student export needs purpose",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: head sees flags from several classes",
+   "pass": true,
+   "info": "13"
+  },
+  {
+   "name": "mobile: dismiss requires reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: dismiss removes + undo toast",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: undo restores dismissed flag",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: access log filter break-glass",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: data request advances",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: retention preview",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: attendance defaults all present",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: attendance cycle: 1 absent, 1 late",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: register submitted fast (<30s)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: marks: over-max error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: marks: Enter moves next",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: marks: submit blocked with empties",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: marks: submit success",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: teacher review: shows rule + threshold",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: student page: why + AI panel",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: AI draft shows sources + never-send text",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: guardian msg draft goes to outbox, not sent",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: no-consent guardian blocks AI message",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: unauthorised student record denied + logged",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: break-glass needs reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: break-glass logged",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: close case needs outcome+reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: case closes with documented reason",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: note validation",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: note saved",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: new case validation",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: new case created",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: notifications dialog",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: guardian home plain language bands",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: guardian Swahili toggle",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: guardian does not see rule flags",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: guardian message validation",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: guardian message sent",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: permission change logged",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: guardian export request",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: theme toggle",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: states page",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: mobile: bottom tab bar visible, sidebar hidden",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: mobile: no horizontal overflow on today",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: mobile no overflow attendance",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: mobile no overflow marks",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: mobile no overflow review",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: mobile no overflow student/S-0404",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: mobile no overflow cases",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile: mobile: interactive controls on last screen >=36px tall",
+   "pass": true,
+   "info": "0"
+  }
+ ]
+}

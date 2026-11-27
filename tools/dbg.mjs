@@ -1,0 +1,6 @@
+import { chromium } from 'playwright';
+const exe=process.env.HOME+'/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const b=await chromium.launch({executablePath:exe});const p=await b.newPage({viewport:{width:1440,height:900}});
+await p.goto('http://localhost:4440/prototype/#/import');await p.selectOption('#roleSel','head');await p.waitForTimeout(300);await p.goto('http://localhost:4440/prototype/#/import');await p.waitForTimeout(300);await p.click('[data-act=sample]');
+const map={ref:'learner_ref',name:'first_name',cls:'class',sub:'subject',mark:'mark',max:'out_of'};for(const k in map)await p.selectOption('#m-'+k,map[k]);
+await p.click('[data-act=doimport]',{timeout:3000}).then(()=>console.log('clicked')).catch(async e=>console.log('fail',await p.evaluate(()=>{const b=document.querySelector('[data-act=doimport]').getBoundingClientRect();return [b.top,b.left,scrollY,document.elementFromPoint(b.left+10,b.top+10).outerHTML.slice(0,80)]})));console.log(await p.evaluate(()=>{const r=e=>{const b=document.querySelector(e).getBoundingClientRect();return [e,Math.round(b.top),Math.round(b.bottom)]};return [r('.tbl-wrap'),r('[data-act=doimport]'),r('table'),document.documentElement.scrollHeight]}));await b.close();

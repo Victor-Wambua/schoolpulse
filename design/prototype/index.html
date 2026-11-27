@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchoolPulse prototype</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232B3F9E'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%23F2B632' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sim" role="note"><span>Simulated — design prototype · Synthetic demonstration data · Fictional school</span>
+<label class="row" style="margin:0;font-weight:600">View as <select id="roleSel" aria-label="View prototype as role"><option value="teacher">Teacher (phone-first)</option><option value="head">Head / deputy</option><option value="guardian">Guardian</option><option value="admin">School admin / DPO</option></select></label></div>
+<div id="app"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* SchoolPulse design tokens — "Exercise Book" identity. Light default, dark via media query or [data-theme]. */
+:root{
+  --paper:#FBF7EE; --surface:#FFFFFF; --sunken:#F1EBDD;
+  --ink:#1B2340; --ink-2:#4A5170;
+  --brand:#2B3F9E; --on-brand:#FFFFFF; --brand-soft:#E4E8FA; --on-brand-soft:#1F2E7A;
+  --hl:#F2B632; --on-hl:#1B2340;           /* highlighter accent */
+  --ok:#1E6B45; --ok-soft:#DDF1E4;
+  --warn:#7A4F00; --warn-soft:#FFF0C9;
+  --bad:#A8231B; --bad-soft:#FBE4E1;
+  --info:#0F5E7A; --info-soft:#D9EEF5;
+  --rule:#D9D0BC; --line-strong:#76705A; --focus:#1B2340; --margin-red:#C8473D;
+  --chart-a:#2B3F9E; --chart-b:#8A5A00; --chart-grid:#D9D0BC;
+  --font-head:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-sm:6px; --r-md:12px; --r-lg:20px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  --shadow:0 1px 0 rgba(27,35,64,.06),0 6px 18px rgba(27,35,64,.08);
+  --tap:48px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12162B; --surface:#1B2140; --sunken:#0E1124;
+  --ink:#F1EEE4; --ink-2:#B9BDD6;
+  --brand:#9DB0FF; --on-brand:#10173F; --brand-soft:#29326B; --on-brand-soft:#DCE3FF;
+  --hl:#F2B632; --on-hl:#1B2340;
+  --ok:#7FD6A3; --ok-soft:#17382A; --warn:#F2C45C; --warn-soft:#3D2F0A;
+  --bad:#FF9C92; --bad-soft:#4A1E1B; --info:#7CC9E6; --info-soft:#12343F;
+  --rule:#343C66; --line-strong:#8A8FB0; --focus:#F2B632; --margin-red:#E0766C;
+  --chart-a:#9DB0FF; --chart-b:#F2C45C; --chart-grid:#343C66;
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{
+  --paper:#12162B; --surface:#1B2140; --sunken:#0E1124;
+  --ink:#F1EEE4; --ink-2:#B9BDD6;
+  --brand:#9DB0FF; --on-brand:#10173F; --brand-soft:#29326B; --on-brand-soft:#DCE3FF;
+  --hl:#F2B632; --on-hl:#1B2340;
+  --ok:#7FD6A3; --ok-soft:#17382A; --warn:#F2C45C; --warn-soft:#3D2F0A;
+  --bad:#FF9C92; --bad-soft:#4A1E1B; --info:#7CC9E6; --info-soft:#12343F;
+  --rule:#343C66; --line-strong:#8A8FB0; --focus:#F2B632; --margin-red:#E0766C;
+  --chart-a:#9DB0FF; --chart-b:#F2C45C; --chart-grid:#343C66;
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
+}

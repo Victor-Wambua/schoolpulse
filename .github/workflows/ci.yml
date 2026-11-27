@@ -1,4 +1,4 @@
-# CI definition for SchoolPulse. NOT pushed or executed anywhere yet (no GitHub repository exists).
+# CI: runs the project checks on GitHub Actions.
 name: ci
 on:
   pull_request:

@@ -17,6 +17,7 @@ use App\Services\Privacy\DocumentService;
 use App\Services\Privacy\Retention;
 use App\Services\Privacy\StudentDeletion;
 use App\Services\Privacy\StudentExport;
+use App\Services\Rules\FlagService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
@@ -195,7 +196,7 @@ it('deletion is blocked by a legal hold or an open case, then carries out a full
     $w->in('a', function () use ($w, $s1, $teacher, $x, &$path) {
         World::attendance($x, $w->a('c1'), $w->a('t2'), $s1, ['P', 'A', 'A', 'A', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P']);
         World::assessment($x, 'M', $w->a('mat'), $w->a('c1'), $w->a('t2'), '2026-06-01', 40, [$s1->id => 20]);
-        \App\Services\Rules\FlagService::sync($s1);
+        FlagService::sync($s1);
         StudentNote::create(['student_id' => $s1->id, 'author_id' => $teacher->id, 'kind' => 'observation', 'body' => 'x note', 'restricted' => false]);
         Message::create(['student_id' => $s1->id, 'direction' => 'out', 'channel' => 'portal', 'body' => 'hi', 'status' => 'sent']);
         $img = imagecreatetruecolor(4, 4);

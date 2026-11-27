@@ -3,10 +3,12 @@
 use App\Models\AccessLog;
 use App\Models\AuditEvent;
 use App\Models\Document;
+use App\Models\Flag;
+use App\Models\ImportRun;
 use App\Models\Intervention;
 use App\Models\InterventionAction;
-use App\Models\ImportRun;
 use App\Models\Message;
+use App\Models\Student;
 use App\Models\StudentNote;
 use App\Services\Ai\DraftService;
 use App\Services\Privacy\DocumentService;
@@ -46,7 +48,7 @@ it('every route that touches a learner or learner-owned object writes an access-
         World::attendance($x, $w->a('c1'), $w->a('t2'), $w->a('s1'), ['P', 'A', 'A', 'A', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P']);
         FlagService::sync($w->a('s1'));
     });
-    $flag = $w->in('a', fn () => \App\Models\Flag::where('student_id', $s1->id)->first());
+    $flag = $w->in('a', fn () => Flag::where('student_id', $s1->id)->first());
     $case = $w->in('a', fn () => Intervention::create(['student_id' => $s1->id, 'title' => 'T', 'goal' => 'Goal goal goal', 'owner_id' => $teacher->id, 'opened_by' => $teacher->id, 'review_on' => '2026-06-30']));
     $draft = $w->in('a', fn () => DraftService::generate($teacher, $s1, 'teacher_summary'));
     $draft2 = $w->in('a', fn () => DraftService::generate($teacher, $s1, 'teacher_summary'));
@@ -168,7 +170,7 @@ it('application logs and audit tables contain no learner names after a busy sess
     $dump = json_encode(AuditEvent::withoutGlobalScopes()->get()->toArray()).json_encode(AccessLog::withoutGlobalScopes()->get()->toArray());
     $log = file_exists(storage_path('logs/laravel.log')) ? file_get_contents(storage_path('logs/laravel.log')) : '';
     foreach ($w->x['a'] as $k => $v) {
-        if ($v instanceof \App\Models\Student) {
+        if ($v instanceof Student) {
             expect($dump.$log)->not->toContain($v->first_name)->not->toContain($v->last_name.' ');
         }
     }
@@ -183,7 +185,7 @@ it('sensitive text is encrypted at rest and readable through the model', functio
     $w->in('a', fn () => InterventionAction::create(['intervention_id' => $i->id, 'user_id' => $w->a('teacher')->id, 'body' => 'PLAINTEXT-ACTION-MARKER']));
     $this->as($w->a('head'))->post('/import', ['file' => UploadedFile::fake()->createWithContent('i.csv', "admission_no,first_name,last_name,class\nZ-1,PLAINTEXT-IMPORT-NAME,K.,Grade 8 East\n")]);
     foreach ([['student_notes', 'PLAINTEXT-SAFEGUARDING-MARKER'], ['intervention_actions', 'PLAINTEXT-ACTION-MARKER'], ['import_runs', 'PLAINTEXT-IMPORT-NAME']] as [$table, $marker]) {
-        $raw = collect(\DB::table($table)->get())->map(fn ($r) => json_encode($r))->join('');
+        $raw = collect(DB::table($table)->get())->map(fn ($r) => json_encode($r))->join('');
         expect($raw)->not->toContain($marker, "$table stores plaintext")->and($raw)->toContain('eyJ');
     }
     expect($w->in('a', fn () => StudentNote::find($n->id)->body))->toBe('PLAINTEXT-SAFEGUARDING-MARKER');

@@ -6,11 +6,13 @@ use App\Models\Assessment;
 use App\Models\BreakGlassGrant;
 use App\Models\ClassTeacher;
 use App\Models\GuardianLink;
+use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\StudentNote;
 use App\Models\SubjectAssignment;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 /** Object-level authorisation for student data. Every student-data read goes through here. */
 final class StudentAccess
@@ -158,9 +160,9 @@ final class StudentAccess
     }
 
     /** Classes this user may take the register for. */
-    public static function registerClasses(User $u): \Illuminate\Support\Collection
+    public static function registerClasses(User $u): Collection
     {
-        $q = \App\Models\SchoolClass::orderBy('grade')->orderBy('name');
+        $q = SchoolClass::orderBy('grade')->orderBy('name');
         if ($u->isLeader()) {
             return $q->get();
         }

@@ -6,6 +6,7 @@ use App\Models\Student;
 use App\Models\User;
 use App\Support\Tenant;
 use Database\Seeders\DemoSeeder;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 
 /** Renders every screen for every role against the seeded synthetic school; any template or query error fails here. */
 beforeEach(function () {
@@ -40,7 +41,7 @@ it('renders the screens for each role', function () {
 });
 
 it('renders reports of every type and CSV', function () {
-    $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+    $this->withoutMiddleware(ThrottleRequests::class);
     $head = who('head@kilele.test');
     foreach (['class&class_id=1', 'subject&subject_id=1', 'cohort', 'attendance', 'intervention&purpose=Termly+review'] as $q) {
         $this->as($head)->get("/reports/run?type={$q}")->assertOk();

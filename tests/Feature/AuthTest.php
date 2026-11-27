@@ -1,8 +1,6 @@
 <?php
 
-use App\Models\User;
 use App\Services\Totp;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Tests\Support\World;
 
@@ -47,7 +45,7 @@ it('sends staff without a secret to enrolment, and enrolment needs a valid code'
 });
 
 it('stores the TOTP secret encrypted', function () {
-    $raw = \DB::table('users')->where('email', 'a.teacher@t.test')->value('mfa_secret');
+    $raw = DB::table('users')->where('email', 'a.teacher@t.test')->value('mfa_secret');
     expect($raw)->not->toBe($this->w->a('teacher')->mfa_secret)->and($raw)->toStartWith('eyJ');
 });
 

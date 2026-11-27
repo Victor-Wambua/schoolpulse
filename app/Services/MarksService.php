@@ -6,6 +6,7 @@ use App\Models\Assessment;
 use App\Models\Enrolment;
 use App\Models\Mark;
 use App\Models\SchoolClass;
+use App\Models\Term;
 use App\Models\User;
 use App\Services\Privacy\AccessLogger;
 use App\Services\Rules\FlagService;
@@ -20,7 +21,7 @@ final class MarksService
         if (! StudentAccess::canEnterMarks($u, $class->id, (int) $d['subject_id'])) {
             abort(403);
         }
-        $term = \App\Models\Term::findOrFail($d['term_id']);
+        $term = Term::findOrFail($d['term_id']);
         $date = CarbonImmutable::parse($d['held_on']);
         if (! $date->between($term->starts_on, $term->ends_on)) {
             throw ValidationException::withMessages(['held_on' => 'The date must fall inside the selected term.']);
@@ -60,7 +61,8 @@ final class MarksService
     /**
      * Save a marks grid. $cells = student_id => raw text. Returns per-student errors (empty = saved).
      * Submit requires every enrolled learner to have a value and no errors.
-     * @param array<int|string,string> $cells @return array<int,string>
+     *
+     * @param  array<int|string,string>  $cells  @return array<int,string>
      */
     public static function save(User $u, Assessment $a, array $cells, bool $submit): array
     {

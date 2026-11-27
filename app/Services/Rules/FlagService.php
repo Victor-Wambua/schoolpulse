@@ -2,8 +2,8 @@
 
 namespace App\Services\Rules;
 
-use App\Models\AttendanceRecord;
 use App\Models\Assessment;
+use App\Models\AttendanceRecord;
 use App\Models\Enrolment;
 use App\Models\Flag;
 use App\Models\Mark;
@@ -43,7 +43,7 @@ final class FlagService
                 'id' => $a->id, 'subject' => $a->subject->name, 'name' => $a->name, 'date' => $a->held_on->toDateString(),
                 'term' => $a->term_id === $term->id ? 'current' : 'previous',
                 'pct' => ($m && $m->status === 'scored' && $m->score !== null) ? round($m->score / $a->max_score * 100, 4) : null,
-                'status' => $m?->status ?? 'missing',
+                'status' => $m ? $m->status : 'missing',
             ];
         }
 

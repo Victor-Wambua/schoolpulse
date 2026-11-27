@@ -2,8 +2,11 @@
 
 use App\Models\AccessLog;
 use App\Models\BreakGlassGrant;
+use App\Models\Flag;
 use App\Models\GuardianLink;
+use App\Models\Intervention;
 use App\Models\StudentNote;
+use App\Services\Rules\FlagService;
 use App\Services\StudentAccess;
 use Tests\Support\World;
 
@@ -173,9 +176,9 @@ it('guardian pages never show rule flags, rule ids or other children\'s data', f
     $x = $w->x['a'];
     $w->in('a', function () use ($w, $x) {
         World::attendance($x, $w->a('c1'), $w->a('t2'), $w->a('s1'), ['P', 'A', 'A', 'A', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P']);
-        \App\Services\Rules\FlagService::sync($w->a('s1'));
+        FlagService::sync($w->a('s1'));
     });
-    expect($w->in('a', fn () => \App\Models\Flag::where('student_id', $w->a('s1')->id)->count()))->toBeGreaterThan(0);
+    expect($w->in('a', fn () => Flag::where('student_id', $w->a('s1')->id)->count()))->toBeGreaterThan(0);
     foreach (['home', 'progress', 'plan', 'messages', 'permissions'] as $p) {
         $this->as($w->a('guardian'))->get("/family/$p")->assertOk()->assertDontSee('May need support')->assertDontSee('R1')->assertDontSee('rule')->assertDontSee($w->a('s2')->first_name);
     }
@@ -189,7 +192,7 @@ it('results and plans are shown only with the guardian\'s consent', function () 
     $w->in('a', fn () => GuardianLink::where('user_id', $w->a('guardian')->id)->update(['consent_results' => false]));
     $this->as($w->a('guardian'))->get('/family/progress')->assertDontSee('Mathematics')->assertSee('chosen not to see results');
     $w->in('a', function () use ($w) {
-        \App\Models\Intervention::create(['student_id' => $w->a('s1')->id, 'title' => 'Plan for X', 'goal' => 'A shared goal text here', 'owner_id' => $w->a('teacher')->id, 'opened_by' => $w->a('teacher')->id, 'review_on' => '2026-07-01', 'share_with_guardian' => true]);
+        Intervention::create(['student_id' => $w->a('s1')->id, 'title' => 'Plan for X', 'goal' => 'A shared goal text here', 'owner_id' => $w->a('teacher')->id, 'opened_by' => $w->a('teacher')->id, 'review_on' => '2026-07-01', 'share_with_guardian' => true]);
     });
     $this->as($w->a('guardian'))->get('/family/plan')->assertSee('Plan for X');
     $w->in('a', fn () => GuardianLink::where('user_id', $w->a('guardian')->id)->update(['consent_plan' => false]));

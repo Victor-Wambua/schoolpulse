@@ -3,9 +3,10 @@
 use App\Models\AttendanceRecord;
 use App\Models\AttendanceRegister;
 use App\Models\AuditEvent;
+use App\Models\Flag;
+use App\Models\GuardianLink;
 use App\Models\Message;
 use App\Services\AttendanceService;
-use Carbon\CarbonImmutable;
 use Tests\Support\World;
 
 beforeEach(fn () => $this->w = World::make());
@@ -92,7 +93,7 @@ it('does not send a second notice the same day, and not for excused or present',
 
 it('SMS is an adapter interface only: with consent the notice is recorded as blocked, nothing is sent', function () {
     $w = $this->w;
-    $w->in('a', fn () => \App\Models\GuardianLink::where('user_id', $w->a('guardian')->id)->update(['consent_sms' => true]));
+    $w->in('a', fn () => GuardianLink::where('user_id', $w->a('guardian')->id)->update(['consent_sms' => true]));
     post_register($this, $w, [$w->a('s1')->id => 'L']);
     $sms = $w->in('a', fn () => Message::where('channel', 'sms-sandbox')->first());
     expect($sms->status)->toBe('blocked')->and($sms->blocked_reason)->toContain('No SMS provider configured');
@@ -110,6 +111,6 @@ it('submitting a register recomputes flags (repeated absence appears)', function
     $x = $w->x['a'];
     $w->in('a', fn () => World::attendance($x, $w->a('c1'), $w->a('t2'), $w->a('s1'), ['P', 'A', 'P', 'A', 'P', 'P', 'P', 'P', 'P'], '2026-06-11'));
     post_register($this, $w, [$w->a('s1')->id => 'A']); // third unexcused absence in the last 10 register days
-    $f = $w->in('a', fn () => \App\Models\Flag::where('student_id', $w->a('s1')->id)->where('rule_key', 'R1')->first());
+    $f = $w->in('a', fn () => Flag::where('student_id', $w->a('s1')->id)->where('rule_key', 'R1')->first());
     expect($f)->not->toBeNull()->and($f->status)->toBe('open');
 });

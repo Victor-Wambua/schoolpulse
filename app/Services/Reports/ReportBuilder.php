@@ -2,8 +2,8 @@
 
 namespace App\Services\Reports;
 
-use App\Models\AttendanceRecord;
 use App\Models\Assessment;
+use App\Models\AttendanceRecord;
 use App\Models\Enrolment;
 use App\Models\Intervention;
 use App\Models\Mark;
@@ -46,8 +46,8 @@ final class ReportBuilder
     public static function build(User $u, string $type, array $p, bool $log = true): array
     {
         abort_unless(isset(self::TYPES[$type]) && self::allowed($u, $type), 403);
-        $term = isset($p['term_id']) ? Term::findOrFail($p['term_id']) : SchoolContext::term();
-        abort_unless($term, 422);
+        $term = isset($p['term_id']) ? Term::findOrFail((int) $p['term_id']) : SchoolContext::term();
+        abort_if($term === null, 422);
         $notes = [];
         $m = 'r_'.$type;
         [$title, $cols, $rows, $notes] = self::$m($u, $term, $p);
@@ -62,7 +62,7 @@ final class ReportBuilder
             'parameters' => $payload['params'],
             'grading_scheme' => $scheme->name.' (v'.$scheme->version.')'.($scheme->is_example ? ' [EXAMPLE scheme, not official]' : ''),
             'rule_versions' => $rules,
-            'data_origin' => $u->school?->data_origin ?? 'unknown',
+            'data_origin' => $u->school->data_origin ?? 'unknown',
         ];
         if ($log) {
             ReportRun::create(['user_id' => $u->id, 'type' => $type, 'params' => $payload['params'], 'checksum' => $stamp['checksum'], 'purpose' => $p['purpose'] ?? null, 'format' => $p['format'] ?? 'html']);

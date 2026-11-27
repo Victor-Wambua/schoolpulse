@@ -11,7 +11,6 @@ use App\Models\Flag;
 use App\Models\Mark;
 use App\Models\Student;
 use App\Models\StudentNote;
-use App\Models\Subject;
 use App\Services\Ai\DraftService;
 use App\Services\AttendanceService;
 use App\Services\GradingScheme;

@@ -2,8 +2,8 @@
 
 namespace App\Models\Concerns;
 
-use App\Models\Scopes\SchoolScope;
 use App\Models\School;
+use App\Models\Scopes\SchoolScope;
 use App\Support\Tenant;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 

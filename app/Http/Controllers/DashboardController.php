@@ -21,7 +21,7 @@ class DashboardController extends Controller
     {
         $u = $r->user();
         $term = SchoolContext::term();
-        abort_unless($term, 404);
+        abort_if($term === null, 404);
         $prev = SchoolContext::previousTerm($term);
         $between = [$term->starts_on->toDateString(), $term->ends_on->toDateString()];
         $att = AttendanceRecord::whereBetween('date', $between)->selectRaw('status, count(*) n')->groupBy('status')->pluck('n', 'status');

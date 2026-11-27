@@ -8,12 +8,8 @@ use App\Models\RetentionPolicy;
 use App\Models\RuleConfig;
 use App\Models\School;
 use App\Models\SchoolClass;
-use App\Models\Student;
-use App\Models\Subject;
-use App\Models\Term;
 use App\Models\User;
-use App\Services\Totp;
-use Illuminate\Support\Facades\Hash;
+use Database\Seeders\DemoSeeder;
 use Symfony\Component\Process\Process;
 use Tests\Support\World;
 
@@ -123,7 +119,7 @@ it('refuses to start in production mode unless every go-live gate item is confir
 
 it('the demo seeder refuses to run in production mode', function () {
     config(['schoolpulse.mode' => 'production']);
-    expect(fn () => (new Database\Seeders\DemoSeeder)->run())->toThrow(RuntimeException::class, 'never runs in production');
+    expect(fn () => (new DemoSeeder)->run())->toThrow(RuntimeException::class, 'never runs in production');
 });
 
 it('platform admins and all staff are required to use two-step', function () {

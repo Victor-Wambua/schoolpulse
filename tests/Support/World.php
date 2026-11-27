@@ -44,7 +44,7 @@ final class World
         return $w;
     }
 
-    public static function user(?int $school, string $role, string $key, string $name = null): User
+    public static function user(?int $school, string $role, string $key, ?string $name = null): User
     {
         $u = User::forceCreate(['school_id' => $school, 'name' => $name ?? ucfirst($key).' User', 'email' => $key.'@t.test', 'password' => Hash::make('Correct-horse-battery-9'), 'role' => $role]);
         if ($role !== 'guardian') {

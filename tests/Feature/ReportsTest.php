@@ -4,6 +4,8 @@ use App\Models\AccessLog;
 use App\Models\Enrolment;
 use App\Models\Mark;
 use App\Models\ReportRun;
+use App\Models\Student;
+use App\Models\Subject;
 use App\Services\GradingScheme;
 use App\Services\Reports\ReportBuilder;
 use Tests\Support\World;
@@ -15,7 +17,7 @@ beforeEach(function () {
     $w->in('a', function () use ($w, $x) {
         // class of 3 in Grade 8 East + 4 more learners so the class passes the minimum cell size (5)
         foreach (range(6, 9) as $i) {
-            $s = \App\Models\Student::create(['admission_no' => "SA$i", 'first_name' => "Extra$i", 'last_name' => 'Z.']);
+            $s = Student::create(['admission_no' => "SA$i", 'first_name' => "Extra$i", 'last_name' => 'Z.']);
             Enrolment::create(['student_id' => $s->id, 'school_class_id' => $w->a('c1')->id, 'academic_year_id' => $w->a('year')->id]);
             $w->x['a']['s'.$i] = $s;
         }
@@ -108,12 +110,12 @@ it('the stamp records the grading scheme version and rule versions; changing the
 
 it('CSV export carries the stamp, neutralises formulas and is access controlled', function () {
     $w = $this->w;
-    $w->in('a', fn () => \App\Models\Subject::create(['code' => 'EVIL', 'name' => '=cmd|calc']));
+    $w->in('a', fn () => Subject::create(['code' => 'EVIL', 'name' => '=cmd|calc']));
     $x = $w->x['a'];
-    $w->in('a', fn () => World::assessment($x, 'Evil', \App\Models\Subject::where('code', 'EVIL')->first(), $w->a('c1'), $w->a('t2'), '2026-06-03', 10, [$w->a('s1')->id => 5]));
+    $w->in('a', fn () => World::assessment($x, 'Evil', Subject::where('code', 'EVIL')->first(), $w->a('c1'), $w->a('t2'), '2026-06-03', 10, [$w->a('s1')->id => 5]));
     $r = rep($this, 'head', ['type' => 'class', 'class_id' => $w->a('c1')->id, 'term_id' => $w->a('t2')->id, 'format' => 'csv'], $w)->assertOk();
     $csv = $r->getContent();
-    expect($csv)->toContain('# Checksum (sha256')->toContain("\"'=cmd|calc\"")->not->toContain(",\"=cmd");
+    expect($csv)->toContain('# Checksum (sha256')->toContain("\"'=cmd|calc\"")->not->toContain(',"=cmd');
     $r->assertHeader('Content-Disposition', 'attachment; filename="schoolpulse-class-report.csv"');
     rep($this, 'teacher2', ['type' => 'class', 'class_id' => $w->a('c1')->id, 'format' => 'csv'], $w)->assertForbidden();
     rep($this, 'teacher', ['type' => 'cohort'], $w)->assertForbidden();

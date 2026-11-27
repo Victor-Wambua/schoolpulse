@@ -16,19 +16,24 @@ use App\Services\Privacy\AccessLogger;
 use App\Services\SchoolContext;
 use App\Services\StudentAccess;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 /** Guardian portal. Every query is scoped to the guardian's own verified child links and consent flags. Flags/rules are never exposed. */
 class GuardianController extends Controller
 {
-    /** @return array{0:GuardianLink,1:Student,2:\Illuminate\Support\Collection} */
+    /** @return array{0:GuardianLink,1:Student,2:Collection} */
     private function child(Request $r): array
     {
         $links = GuardianLink::with('student')->where('user_id', $r->user()->id)->whereNotNull('verified_at')->get();
         abort_if($links->isEmpty(), 403, 'No verified child is linked to your account yet. Please contact the school.');
         $pick = $r->query('child');
         $link = $pick ? $links->first(fn ($l) => $l->student->public_id === $pick) : $links->first();
-        abort_unless($link, 404);
-        abort_unless(StudentAccess::guardianLink($r->user(), $link->student), 403);
+        if ($link === null) {
+            abort(404);
+        }
+        if (StudentAccess::guardianLink($r->user(), $link->student) === null) {
+            abort(403);
+        }
 
         return [$link, $link->student, $links];
     }

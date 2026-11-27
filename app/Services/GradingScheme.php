@@ -21,7 +21,7 @@ final class GradingScheme
         ]);
     }
 
-    /** @param list<array{label:string,min:float|int,weight:float|int,description?:string}> $bands @return array{label:string,min:float,weight:float,description:string} */
+    /** @param array<int, array<string, mixed>> $bands @return array<string, mixed> */
     public static function bandFor(array $bands, float $pct): array
     {
         usort($bands, fn ($a, $b) => $b['min'] <=> $a['min']);

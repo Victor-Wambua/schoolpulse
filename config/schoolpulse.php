@@ -2,6 +2,7 @@
 
 return [
     'mode' => env('APP_MODE', 'demo'), // demo | staging | production
+    'demo_password' => env('DEMO_PASSWORD'), // synthetic demo users only (seeder)
 
     // Roles. Platform admin has no student-data access. "teacher" is split into class/subject teacher by assignments.
     'staff_roles' => ['school_admin', 'head', 'deputy', 'teacher', 'case_manager', 'auditor'],

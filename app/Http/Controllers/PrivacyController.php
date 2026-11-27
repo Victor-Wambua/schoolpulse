@@ -14,7 +14,6 @@ use App\Services\Privacy\StudentExport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 
 class PrivacyController extends Controller
 {
@@ -147,6 +146,7 @@ class PrivacyController extends Controller
             'deactivate' => $user->forceFill(['active' => false])->save(),
             'activate' => $user->forceFill(['active' => true])->save(),
             'reset_mfa' => $user->forceFill(['mfa_secret' => null, 'mfa_confirmed_at' => null])->save(),
+            default => abort(422),
         };
         AccessLogger::audit($r->user(), 'user.'.$d['action'], (string) $user->id);
 

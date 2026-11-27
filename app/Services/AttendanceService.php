@@ -6,6 +6,7 @@ use App\Models\AttendanceRecord;
 use App\Models\AttendanceRegister;
 use App\Models\Enrolment;
 use App\Models\SchoolClass;
+use App\Models\Term;
 use App\Models\User;
 use App\Services\Notify\AttendanceNotifier;
 use App\Services\Privacy\AccessLogger;
@@ -68,7 +69,7 @@ final class AttendanceService
     {
         $q = AttendanceRecord::where('student_id', $studentId);
         if ($termId) {
-            $t = \App\Models\Term::find($termId);
+            $t = Term::find($termId);
             $q->whereBetween('date', [$t->starts_on->toDateString(), $t->ends_on->toDateString()]);
         }
         $c = $q->selectRaw('status, count(*) n')->groupBy('status')->pluck('n', 'status')->all();

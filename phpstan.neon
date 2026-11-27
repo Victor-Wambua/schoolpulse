@@ -1,0 +1,12 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - database/seeders
+        - routes
+    level: 5
+    excludePaths:
+        - app/Console/Commands/DemoCode.php
+    ignoreErrors: []

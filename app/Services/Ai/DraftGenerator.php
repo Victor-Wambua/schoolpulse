@@ -19,7 +19,7 @@ use App\Services\StudentAccess;
  */
 final class DraftGenerator
 {
-    /** @return array{body:string,sources:list<string>,facts:array<string,mixed>} */
+    /** @return array<string, mixed> */
     public static function facts(Student $s, User $by): array
     {
         $term = SchoolContext::term();

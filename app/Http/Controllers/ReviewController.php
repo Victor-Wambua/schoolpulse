@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Flag;
-use App\Models\Intervention;
-use App\Models\User;
 use App\Services\Privacy\AccessLogger;
 use App\Services\Rules\FlagService;
 use App\Services\StudentAccess;

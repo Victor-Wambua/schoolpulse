@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\AcademicYear;
 use App\Models\AccessLog;
-use App\Models\Assessment;
 use App\Models\ClassTeacher;
 use App\Models\DataRequest;
 use App\Models\Enrolment;
@@ -29,7 +28,6 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
  * SYNTHETIC demonstration data only: a fictional school, invented first names with a last-name initial, no photos, no real children.
@@ -53,7 +51,7 @@ class DemoSeeder extends Seeder
         if (config('schoolpulse.mode') === 'production') {
             throw new \RuntimeException('The demo seeder never runs in production mode.');
         }
-        $pw = env('DEMO_PASSWORD') ?: 'demo-only-change-me-12';
+        $pw = config('schoolpulse.demo_password') ?: 'demo-only-change-me-12';
 
         User::forceCreate(['school_id' => null, 'name' => 'Platform Admin (demo)', 'email' => 'platform@schoolpulse.test', 'password' => Hash::make($pw), 'role' => 'platform_admin'] + $this->mfa('platform@schoolpulse.test'));
 

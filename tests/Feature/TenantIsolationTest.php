@@ -1,10 +1,11 @@
 <?php
 
-use App\Models\Assessment;
-use App\Models\AttendanceRecord;
+use App\Models\Concerns\BelongsToSchool;
 use App\Models\Student;
 use App\Models\User;
+use App\Services\Rules\RuleConfigs;
 use App\Support\Tenant;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Tests\Support\World;
@@ -17,7 +18,7 @@ function modelsByTable(): array
     $out = [];
     foreach (File::files(app_path('Models')) as $f) {
         $class = 'App\\Models\\'.$f->getFilenameWithoutExtension();
-        if (class_exists($class) && is_subclass_of($class, Illuminate\Database\Eloquent\Model::class)) {
+        if (class_exists($class) && is_subclass_of($class, Model::class)) {
             $out[(new $class)->getTable()] = $class;
         }
     }
@@ -33,13 +34,13 @@ it('every table with a school_id column belongs to a model that uses the single 
             continue;
         }
         expect(isset($models[$name]))->toBeTrue("table $name has school_id but no model");
-        expect(in_array(App\Models\Concerns\BelongsToSchool::class, class_uses_recursive($models[$name]), true))->toBeTrue("model for $name lacks the tenant scope");
+        expect(in_array(BelongsToSchool::class, class_uses_recursive($models[$name]), true))->toBeTrue("model for $name lacks the tenant scope");
     }
 });
 
 it('fails closed: with no tenant every tenant model returns nothing', function () {
     foreach (modelsByTable() as $table => $class) {
-        if (in_array(App\Models\Concerns\BelongsToSchool::class, class_uses_recursive($class), true)) {
+        if (in_array(BelongsToSchool::class, class_uses_recursive($class), true)) {
             Tenant::set(null);
             expect($class::count())->toBe(0, "$class leaked rows without a tenant");
         }
@@ -49,11 +50,11 @@ it('fails closed: with no tenant every tenant model returns nothing', function (
 it('returns only the current school\'s rows for every tenant model, in both directions', function () {
     $w = $this->w;
     foreach (modelsByTable() as $table => $class) {
-        if (! in_array(App\Models\Concerns\BelongsToSchool::class, class_uses_recursive($class), true)) {
+        if (! in_array(BelongsToSchool::class, class_uses_recursive($class), true)) {
             continue;
         }
-        $rawA = \DB::table($table)->where('school_id', $w->a->id)->count();
-        $rawB = \DB::table($table)->where('school_id', $w->b->id)->count();
+        $rawA = DB::table($table)->where('school_id', $w->a->id)->count();
+        $rawB = DB::table($table)->where('school_id', $w->b->id)->count();
         expect(Tenant::run($w->a->id, fn () => $class::count()))->toBe($rawA, "$class (A)");
         expect(Tenant::run($w->b->id, fn () => $class::count()))->toBe($rawB, "$class (B)");
     }
@@ -91,9 +92,9 @@ it('keeps guardians within their own school and child', function () {
 
 it('keeps rule configuration and grading scheme per school', function () {
     $w = $this->w;
-    $w->in('a', fn () => \App\Services\Rules\RuleConfigs::update($w->a('head'), 'R2', ['pct' => 80, 'min_days' => 5], true));
-    $a = $w->in('a', fn () => \App\Services\Rules\RuleConfigs::current()['R2']['params']['pct']);
-    $b = $w->in('b', fn () => \App\Services\Rules\RuleConfigs::current()['R2']['params']['pct']);
+    $w->in('a', fn () => RuleConfigs::update($w->a('head'), 'R2', ['pct' => 80, 'min_days' => 5], true));
+    $a = $w->in('a', fn () => RuleConfigs::current()['R2']['params']['pct']);
+    $b = $w->in('b', fn () => RuleConfigs::current()['R2']['params']['pct']);
     expect($a)->toBe(80)->and($b)->toBe(90);
 });
 

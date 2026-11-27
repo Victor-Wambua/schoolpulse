@@ -29,9 +29,9 @@ class AppServiceProvider extends ServiceProvider
         self::assertGoLiveGate(config('schoolpulse.mode'), config('schoolpulse.go_live_gate'));
 
         RateLimiter::for('login', fn (Request $r) => Limit::perMinute(5)->by(strtolower((string) $r->input('email')).'|'.$r->ip()));
-        RateLimiter::for('mfa', fn (Request $r) => Limit::perMinute(5)->by(($r->user()?->id ?? 'g').'|'.$r->ip()));
-        RateLimiter::for('exports', fn (Request $r) => Limit::perMinute(10)->by($r->user()?->id ?? $r->ip()));
-        RateLimiter::for('uploads', fn (Request $r) => Limit::perMinute(10)->by($r->user()?->id ?? $r->ip()));
+        RateLimiter::for('mfa', fn (Request $r) => Limit::perMinute(5)->by(($r->user()->id ?? 'g').'|'.$r->ip()));
+        RateLimiter::for('exports', fn (Request $r) => Limit::perMinute(10)->by($r->user()->id ?? $r->ip()));
+        RateLimiter::for('uploads', fn (Request $r) => Limit::perMinute(10)->by($r->user()->id ?? $r->ip()));
     }
 
     /** Refuse to start in 'production' mode until every go-live gate item has been confirmed. */
@@ -42,7 +42,7 @@ class AppServiceProvider extends ServiceProvider
         }
         $missing = array_keys(array_filter($gate, fn ($v) => ! filter_var($v, FILTER_VALIDATE_BOOLEAN)));
         if ($missing) {
-            throw new \RuntimeException("Refusing to start in production mode. Go-live gate not satisfied: ".implode(', ', $missing).'. See docs/GO-LIVE-GATE.md.');
+            throw new \RuntimeException('Refusing to start in production mode. Go-live gate not satisfied: '.implode(', ', $missing).'. See docs/GO-LIVE-GATE.md.');
         }
     }
 }

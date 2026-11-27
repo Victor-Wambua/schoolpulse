@@ -17,7 +17,12 @@ final class Tenant
         self::$id = $id;
     }
 
-    /** @template T @param \Closure():T $fn @return T */
+    /**
+     * @template T
+     *
+     * @param  \Closure(): T  $fn
+     * @return T
+     */
     public static function run(?int $id, \Closure $fn): mixed
     {
         $prev = self::$id;

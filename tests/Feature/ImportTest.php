@@ -2,6 +2,7 @@
 
 use App\Models\GuardianLink;
 use App\Models\ImportRun;
+use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -95,7 +96,7 @@ it('only leaders and school admin can import; teachers and guardians cannot', fu
 it('ships a downloadable synthetic sample that imports cleanly', function () {
     $w = $this->w;
     $sample = $this->as($w->a('head'))->get('/import/sample.csv')->assertOk()->getContent();
-    $w->in('a', fn () => \App\Models\SchoolClass::where('name', 'Grade 8 East')->update(['name' => 'Grade 7 East']));
+    $w->in('a', fn () => SchoolClass::where('name', 'Grade 8 East')->update(['name' => 'Grade 7 East']));
     $this->as($w->a('head'))->post('/import', ['file' => csvFile($sample)])->assertOk();
     expect($w->in('a', fn () => ImportRun::first()->rejected))->toBe(0);
 });

@@ -1,7 +1,8 @@
 <?php
 
-use App\Models\AiDraft;
 use App\Models\AccessLog;
+use App\Models\AiDraft;
+use App\Models\GuardianLink;
 use App\Models\Message;
 use App\Models\StudentNote;
 use App\Services\Ai\DraftGenerator;
@@ -97,7 +98,7 @@ it('a guardian message draft is NEVER auto-sent: accepting creates an unsent dra
 
 it('sending is blocked when the guardian has not agreed to messages', function () {
     $w = $this->w;
-    $w->in('a', fn () => \App\Models\GuardianLink::where('user_id', $w->a('guardian')->id)->update(['consent_notify' => false]));
+    $w->in('a', fn () => GuardianLink::where('user_id', $w->a('guardian')->id)->update(['consent_notify' => false]));
     gen($this, $w, 'guardian_message');
     $d = $w->in('a', fn () => AiDraft::first());
     $this->as($w->a('teacher'))->post('/drafts/'.$d->public_id.'/accept', ['body' => 'Dear parent, we would like to talk. Please reply.']);

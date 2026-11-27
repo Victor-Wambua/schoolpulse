@@ -31,7 +31,7 @@ it('sorts unordered input and keeps weights', function () use ($example) {
     expect(array_column($clean, 'min'))->toBe([75.0, 50.0, 30.0, 0.0])->and(array_column($clean, 'weight'))->toBe([4.0, 3.0, 2.0, 1.0]);
 });
 
-it('rejects overlapping (duplicate lower bound), missing zero band, bad numbers and bad labels', function () use ($example) {
+it('rejects overlapping (duplicate lower bound), missing zero band, bad numbers and bad labels', function () {
     $bad = [
         'overlap' => [['label' => 'A', 'min' => 50, 'weight' => 1], ['label' => 'B', 'min' => 50, 'weight' => 2], ['label' => 'C', 'min' => 0, 'weight' => 0]],
         'no zero' => [['label' => 'A', 'min' => 50, 'weight' => 1], ['label' => 'B', 'min' => 20, 'weight' => 2]],

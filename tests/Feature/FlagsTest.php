@@ -1,6 +1,9 @@
 <?php
 
 use App\Models\AccessLog;
+use App\Models\AttendanceRecord;
+use App\Models\AttendanceRegister;
+use App\Models\AuditEvent;
 use App\Models\Flag;
 use App\Models\Intervention;
 use App\Models\RuleConfig;
@@ -50,7 +53,7 @@ it('clears an open flag when the data no longer triggers it', function () {
     $w = $this->w;
     $w->in('a', function () use ($w) {
         FlagService::sync($w->a('s1'));
-        \App\Models\AttendanceRecord::where('student_id', $w->a('s1')->id)->where('status', 'A')->update(['status' => 'E']);
+        AttendanceRecord::where('student_id', $w->a('s1')->id)->where('status', 'A')->update(['status' => 'E']);
         FlagService::sync($w->a('s1'));
     });
     expect(flags($w, $w->a('s1')))->toHaveCount(0)->and(flags($w, $w->a('s1'), 'cleared'))->toHaveCount(1);
@@ -81,8 +84,8 @@ it('a dismissed flag stays dismissed on recompute but returns as a NEW flag when
     expect(flags($w, $w->a('s1')))->toHaveCount(0)->and(flags($w, $w->a('s1'), 'dismissed'))->toHaveCount(1);
     // a fourth unexcused absence = new evidence (hand count: 4 in the last 10 days)
     $w->in('a', function () use ($w) {
-        $reg = \App\Models\AttendanceRegister::where('school_class_id', $w->a('c1')->id)->orderByDesc('date')->first();
-        \App\Models\AttendanceRecord::where('attendance_register_id', $reg->id)->where('student_id', $w->a('s1')->id)->update(['status' => 'A']);
+        $reg = AttendanceRegister::where('school_class_id', $w->a('c1')->id)->orderByDesc('date')->first();
+        AttendanceRecord::where('attendance_register_id', $reg->id)->where('student_id', $w->a('s1')->id)->update(['status' => 'A']);
         FlagService::sync($w->a('s1'));
     });
     $open = flags($w, $w->a('s1'));
@@ -98,7 +101,7 @@ it('rule changes are versioned: new version row, flags record the version and pa
     expect($rows)->toHaveCount(2)->and($rows[0]->current)->toBeFalse()->and($rows[1]->current)->toBeTrue()->and($rows[1]->version)->toBe(2)->and($rows[1]->is_example)->toBeFalse()->and($rows[1]->changed_by)->toBe($head->id);
     $f = flags($w, $w->a('s1'))->first();
     expect($f->rule_version)->toBe(2)->and($f->rule_params)->toBe(['window' => 10, 'count' => 2])->and($f->threshold_text)->toBe('2 or more in the last 10 register days');
-    expect($w->in('a', fn () => \App\Models\AuditEvent::where('action', 'rule.changed')->count()))->toBe(1);
+    expect($w->in('a', fn () => AuditEvent::where('action', 'rule.changed')->count()))->toBe(1);
     // saving identical values creates no new version
     $this->as($head)->post('/rules', ['rule' => 'R1', 'params' => ['window' => 10, 'count' => 2], 'enabled' => 1, 'action' => 'save']);
     expect($w->in('a', fn () => RuleConfig::where('rule_key', 'R1')->count()))->toBe(2);

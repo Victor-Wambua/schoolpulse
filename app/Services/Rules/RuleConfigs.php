@@ -51,7 +51,7 @@ final class RuleConfigs
             $cur->update(['current' => false]);
         }
         $new = RuleConfig::create([
-            'rule_key' => $key, 'version' => ($cur?->version ?? 0) + 1, 'params' => $clean, 'enabled' => $enabled,
+            'rule_key' => $key, 'version' => ($cur->version ?? 0) + 1, 'params' => $clean, 'enabled' => $enabled,
             'current' => true, 'is_example' => false, 'changed_by' => $by->id,
         ]);
         AccessLogger::audit($by, 'rule.changed', $key, ['version' => $new->version, 'params' => $clean, 'enabled' => $enabled]);

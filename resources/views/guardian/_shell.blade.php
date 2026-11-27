@@ -1,0 +1,5 @@
+@php(app()->setLocale(auth()->user()->locale === 'sw' ? 'sw' : 'en'))
+<div class="row sp" style="margin-bottom:8px">
+ <div>@if($links->count() > 1)<form method="get"><label class="sr" for="child">Child</label><select id="child" name="child" class="sel-inline" onchange="this.form.submit()">@foreach($links as $l)<option value="{{ $l->student->public_id }}" @selected($l->student_id === $s->id)>{{ $l->student->first_name }}</option>@endforeach</select></form>@else<b>{{ $s->first_name }}</b>@endif</div>
+ <form method="post" action="{{ route('guardian.locale') }}" class="inline-form">@csrf<label class="sr" for="lc">Language</label><select id="lc" name="locale" class="sel-inline" onchange="this.form.submit()"><option value="en" @selected(app()->getLocale()==='en')>English</option><option value="sw" @selected(app()->getLocale()==='sw')>Kiswahili</option></select></form></div>
+@if(app()->getLocale() === 'sw')<div class="callout warn lang-note" lang="en">Kiswahili text is a draft and needs native-speaker review. · Rasimu ya Kiswahili inahitaji ukaguzi.</div>@endif

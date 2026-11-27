@@ -3,7 +3,7 @@
 @section('content')
 @include('partials.head', ['title' => 'Class register', 'sub' => 'Everyone starts as present. Tap only the late or absent learners, then submit.'])
 @if(! $class)<div class="card empty"><h2>No class</h2><p>You are not the class teacher of any class.</p></div>@else
-<form method="get" class="card row" style="gap:12px"><div class="field" style="margin:0"><label for="cl">Class</label><select id="cl" name="class" class="sel-inline" data-autosubmit>@foreach($classes as $c)<option value="{{ $c->id }}" @selected($c->id === $class->id)>{{ $c->name }}</option>@endforeach</select></div>
+<form method="get" class="card row filters" style="gap:12px"><div class="field" style="margin:0"><label for="cl">Class</label><select id="cl" name="class" class="sel-inline" data-autosubmit>@foreach($classes as $c)<option value="{{ $c->id }}" @selected($c->id === $class->id)>{{ $c->name }}</option>@endforeach</select></div>
 <div class="field" style="margin:0"><label for="dt">Date</label><input id="dt" type="date" name="date" value="{{ $date->toDateString() }}" max="{{ today()->toDateString() }}" data-autosubmit></div><noscript><button class="btn">Show</button></noscript></form>
 @if($register?->submitted_at)<div class="callout ok" role="status">Register for {{ $date->format('D j M') }} was submitted at {{ $register->submitted_at->format('H:i') }}. You can correct it below; corrections are logged.</div>@endif
 <form method="post" action="{{ route('attendance.store') }}" class="card" id="register">@csrf

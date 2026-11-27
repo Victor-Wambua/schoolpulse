@@ -183,3 +183,25 @@ a.btn{text-decoration:none}
 .banner .short{display:none}
 @media (max-width:820px){.banner{padding:4px 10px}.banner .long{display:none}.banner .short{display:inline}.top .who{display:block;text-align:left}}
 .st-extra{margin-left:6px}
+
+/* ---------- UX review additions ---------- */
+.top .chip{max-width:100%}
+.top .chip:not(.brand){border-radius:999px;background:var(--sunken)}
+@media (max-width:820px){
+ .top{flex-wrap:wrap;gap:0 8px;align-items:center;margin-bottom:0}
+ .top>.row:first-child{flex:1 1 auto;min-width:0}
+ .top>.row:first-child .chip{font-size:.72rem;padding:1px 8px}
+ .top .btn.sm{min-height:44px;padding:0 10px}
+ .filters{padding:var(--s3);gap:8px}
+ .filters .field{flex:1 1 0;min-width:0}
+ .filters .sel-inline{min-width:0;width:100%}
+ .page-h{margin-top:var(--s3)}
+ .cmp tr{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+ .cmp td{display:inline;padding:0;font-size:.85rem;color:var(--ink-2)}
+ .cmp td:before{display:none}
+ .cmp td:first-child{order:1;flex:1 1 60%;font-size:1rem;font-weight:700;color:var(--ink)}
+ .cmp td:last-child{order:4;flex:1 1 100%;margin-top:6px}
+ .cmp td:last-child .btn{width:100%}
+ .cmp td:nth-child(n+2):nth-child(-n+5){order:3}
+ .cmp td:nth-child(n+2):nth-child(-n+4)::after{content:" ·"}
+}

@@ -37,9 +37,9 @@ D.assess=[
  {id:'a7',subj:'ENG',n:'English essay',wk:5,max:30},{id:'a8',subj:'SCI',n:'Science test 2',wk:5,max:50},
  {id:'a9',subj:'MAT',n:'Maths CAT 3',wk:6,max:40},{id:'a10',subj:'ART',n:'Creative Arts project',wk:5,max:30},{id:'a11',subj:'KIS',n:'Kiswahili grammar',wk:6,max:30}];
 D.t1={};D.marks={};
-const base={};for(const s of D.students){base[s.id]=46+Math.round(R()*38);}
+const base={};const co={G8E:0,G8W:5,G7E:-7,G9E:3},so={ENG:3,KIS:6,MAT:-8,SCI:-2,SOC:2,ART:7};for(const s of D.students){base[s.id]=46+Math.round(R()*38)+co[s.cls];}
 for(const s of D.students){D.t1[s.id]={};D.marks[s.id]={};
- for(const sub of D.subjects){D.t1[s.id][sub.id]=Math.max(12,Math.min(96,Math.round(base[s.id]+(R()-.5)*18)));}
+ for(const sub of D.subjects){D.t1[s.id][sub.id]=Math.max(12,Math.min(96,Math.round(base[s.id]+so[sub.id]+(R()-.5)*18)));}
  for(const a of D.assess){let p=D.t1[s.id][a.subj]+(R()-.5)*14;D.marks[s.id][a.id]=R()<.015?null:Math.max(0,Math.min(a.max,Math.round(p/100*a.max)));}}
 const setM=(s,o)=>{for(const k in o)D.marks[s.id][k]=o[k]};
 setM(D.story.decline,{a1:28,a5:21,a9:15,a8:30,a3:32});D.t1[D.story.decline.id].MAT=72;
@@ -85,7 +85,7 @@ D.log=[
  {t:'2026-06-10 11:02',who:'H-02',role:'Deputy head',sid:E[3].id,act:'Break-glass: opened restricted note',why:'Preparing guardian meeting, agreed with DSL',bg:true},
  {t:'2026-06-09 09:30',who:'T-03',role:'Teacher',sid:E[7].id,act:'Viewed student record',why:'Not in my class — flagged by system',bg:false,unusual:true},
  {t:'2026-06-08 14:20',who:'A-01',role:'School admin',sid:'—',act:'Exported class attendance CSV',why:'Term attendance return',bg:false},
- {t:'2026-06-05 10:05',who:'H-01',role:'Head teacher',sid:'—',act:'Changed rule threshold R1 (3→3, window 10→10 confirmed)',why:'Review of thresholds',bg:false},
+ {t:'2026-06-05 10:05',who:'H-01',role:'Head teacher',sid:'—',act:'Reviewed rule R1 thresholds (no change)',why:'Review of thresholds',bg:false},
  {t:'2026-06-03 16:44',who:'T-01',role:'Teacher',sid:E[11].id,act:'Dismissed flag R4 (reason recorded)',why:'Assessment re-sit scheduled',bg:false}];
 D.requests=[
  {id:'DR-03',kind:'Export',sid:D.guardianChild.id,by:'Guardian of '+D.guardianChild.id,stage:1,note:'Guardian asked for a copy of their child’s record.'},

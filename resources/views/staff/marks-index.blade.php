@@ -3,7 +3,7 @@
 @section('content')
 @include('partials.head', ['title' => 'Assessments and marks', 'sub' => 'Pick an assessment to enter marks, or create one.'])
 <div class="card"><h2>Recent assessments</h2>
-<div class="tbl-wrap"><table class="stack-m cmp"><thead><tr><th>Assessment</th><th>Class</th><th>Subject</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>
+<div class="tbl-wrap"><table class="stack-m cmp"><thead><tr><th>Assessment</th><th>Class</th><th>Subject</th><th>Date</th><th>Status</th><th><span class="sr">Action</span></th></tr></thead><tbody>
 @forelse($list as $a)<tr><td data-l="Assessment">{{ $a->name }}</td><td data-l="Class">{{ $a->schoolClass->name }}</td><td data-l="Subject">{{ $a->subject->name }}</td><td data-l="Date">{{ $a->held_on->format('j M Y') }}</td><td data-l="Status">@if($a->submitted_at)<span class="chip ok">Submitted</span>@else<span class="chip warn">Draft / no marks yet</span>@endif</td><td><a class="btn sm" href="{{ route('marks.show', $a) }}">{{ $a->submitted_at ? 'View / correct' : 'Enter marks' }}</a></td></tr>
 @empty<tr><td colspan="6" class="muted">No assessments yet.</td></tr>@endforelse</tbody></table></div></div>
 <div class="card"><h2>New assessment</h2>

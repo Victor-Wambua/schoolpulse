@@ -101,5 +101,65 @@ if (grid) {
 }
 
 // no inline handlers (strict CSP): auto-submit selects and dates, and print buttons
-$$('[data-autosubmit]').forEach((el) => el.addEventListener('change', () => el.form.submit()));
+// Keyboard users must not have the page reload on every arrow key press (WCAG 3.2.2): a change made with the
+// keyboard is submitted on Enter or when the field loses focus; a pointer change is submitted straight away.
+$$('[data-autosubmit]').forEach((el) => {
+  let keyed = false; let dirty = false;
+  el.addEventListener('pointerdown', () => { keyed = false; });
+  el.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' && dirty) { ev.preventDefault(); dirty = false; el.form.submit(); return; }
+    keyed = true;
+  });
+  el.addEventListener('change', () => {
+    if (!keyed) { el.form.submit(); return; }
+    dirty = true; const live = $('#live'); if (live) live.textContent = 'Press Enter to apply this choice.';
+  });
+  el.addEventListener('blur', () => { if (dirty) { dirty = false; el.form.submit(); } });
+});
 $$('[data-print]').forEach((el) => el.addEventListener('click', () => window.print()));
+
+// progressive disclosure on phones: panels marked data-mobile-closed start collapsed below 821 px (open without JS)
+if (window.matchMedia('(max-width:820px)').matches) $$('details[data-mobile-closed]').forEach((d) => d.open = false);
+
+// wide tables: make an overflowing scroll area keyboard-reachable, named, and hinted
+const sizeRegions = () => $$('.tbl-wrap').forEach((w) => {
+  if (w.dataset.scrolls || w.scrollWidth <= w.clientWidth + 1) return;
+  const t = w.closest('.card')?.querySelector('h1,h2')?.textContent.trim() || 'Table';
+  w.dataset.scrolls = '1'; w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', t + ' (scrolls sideways)');
+  const hint = document.createElement('p'); hint.className = 'small muted scroll-hint'; hint.textContent = 'Wide table: scroll sideways to see every column.'; w.before(hint);
+});
+sizeRegions(); window.addEventListener('resize', sizeRegions);
+
+// slow or lost connection: stop double submits, say what is happening, and pause submitting while offline
+const busyNote = (form) => {
+  if (form.querySelector('.slow-note')) return;
+  const n = document.createElement('p'); n.className = 'callout warn slow-note'; n.setAttribute('role', 'status');
+  n.textContent = 'This is taking longer than usual. Your entries are still on this page. Check your connection and do not press Submit again until this page changes.';
+  form.append(n);
+};
+$$('form').forEach((f) => {
+  if ((f.method || '').toLowerCase() !== 'post') return;
+  f.addEventListener('submit', () => {
+    setTimeout(() => {
+      $$('button[type=submit]', f).forEach((b) => { b.disabled = true; b.setAttribute('aria-busy', 'true'); });
+      const live = $('#live'); if (live) live.textContent = 'Saving, please wait.';
+      setTimeout(() => busyNote(f), 8000);
+    }, 0);
+  });
+});
+window.addEventListener('pageshow', (e) => { if (e.persisted) $$('form button[type=submit][aria-busy]').forEach((b) => { b.disabled = false; b.removeAttribute('aria-busy'); }); });
+const offlineBox = $('#offline');
+const syncOnline = () => {
+  const off = !navigator.onLine;
+  if (offlineBox) offlineBox.hidden = !off;
+  $$('form[method=post] button[type=submit]').forEach((b) => {
+    if (off) { if (!b.disabled) { b.disabled = true; b.dataset.offlinePaused = '1'; } }
+    else if (b.dataset.offlinePaused) { b.disabled = false; delete b.dataset.offlinePaused; }
+  });
+};
+window.addEventListener('offline', syncOnline); window.addEventListener('online', syncOnline); syncOnline();
+
+// printing: show every collapsed panel on paper, then put them back
+let reopened = [];
+window.addEventListener('beforeprint', () => { reopened = $$('details:not([open])'); reopened.forEach((d) => { d.open = true; }); });
+window.addEventListener('afterprint', () => { reopened.forEach((d) => { if (d.hasAttribute('data-mobile-closed')) d.open = false; }); reopened = []; });

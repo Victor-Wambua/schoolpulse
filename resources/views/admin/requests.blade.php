@@ -3,7 +3,7 @@
 @section('content')
 @include('partials.head', ['title' => 'Data requests', 'sub' => 'Guardian requests for a copy of a child\'s data, deletion, or the access log.'])
 @foreach($reqs as $q)
-<div class="card"><div class="row sp"><h3>{{ ucfirst(str_replace('_',' ',$q->type)) }} request #{{ $q->id }}</h3><span class="chip {{ $q->stage==='completed' ? 'ok' : ($q->stage==='refused' ? 'bad' : 'brand') }}">{{ str_replace('_',' ',$q->stage) }}</span></div>
+<div class="card"><div class="row sp"><h2 class="h3">{{ ucfirst(str_replace('_',' ',$q->type)) }} request #{{ $q->id }}</h2><span class="chip {{ $q->stage==='completed' ? 'ok' : ($q->stage==='refused' ? 'bad' : 'brand') }}">{{ str_replace('_',' ',$q->stage) }}</span></div>
 <p class="small muted">Learner {{ $q->student?->admission_no ?? '(removed)' }} · requested {{ $q->created_at->format('j M Y') }}</p>
 @if($q->type === 'deletion' && $q->student && $q->student->legal_hold)<div class="callout warn">Legal hold: {{ $q->student->legal_hold_note }}. Deletion is blocked.</div>@endif
 @if(! in_array($q->stage, ['completed','refused']))<form method="post" action="{{ route('requests.advance', $q) }}" class="inline-form">@csrf<input type="hidden" name="action" value="advance"><button class="btn pri sm" type="submit">Advance to next stage</button></form>

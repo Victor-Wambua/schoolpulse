@@ -8,7 +8,7 @@
 @if($register?->submitted_at)<div class="callout ok" role="status">Register for {{ $date->format('D j M') }} was submitted at {{ $register->submitted_at->format('H:i') }}. You can correct it below; corrections are logged.</div>@endif
 <form method="post" action="{{ route('attendance.store') }}" class="card" id="register">@csrf
   <input type="hidden" name="class_id" value="{{ $class->id }}"><input type="hidden" name="date" value="{{ $date->toDateString() }}">
-  <div class="row sp"><div class="small" aria-live="polite"><b id="count-P">0</b> present · <b id="count-L">0</b> late · <b id="count-A">0</b> absent</div><span class="timer" id="timer" aria-label="Time taken">0 s</span></div>
+  <div class="row sp rollbar"><div class="small" aria-live="polite"><b id="count-P">0</b> present · <b id="count-L">0</b> late · <b id="count-A">0</b> absent</div><span class="timer" id="timer" aria-label="Time taken">0 s</span></div>
   <noscript><p class="callout warn">JavaScript makes this faster, but you can also use the drop-down next to each name.</p></noscript>
   <ul class="roll">
   @foreach($students as $s)

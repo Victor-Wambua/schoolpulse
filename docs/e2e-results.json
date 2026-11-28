@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-11-28T10:44:53.255Z",
+ "ran_at": "2026-11-28T10:53:13.657Z",
  "passed": 73,
  "failed": 0,
  "results": [
@@ -31,7 +31,7 @@
   {
    "name": "attendance: register taken and submitted in under 30 s (phone viewport, scripted taps)",
    "pass": true,
-   "info": "0.447 s"
+   "info": "0.429 s"
   },
   {
    "name": "attendance: confirmation mentions guardian consent rule",
@@ -96,7 +96,7 @@
   {
    "name": "object-level scope: teacher opening another class learner gets 403 \"Access denied\"",
    "pass": true,
-   "info": "403 01M8GW1CCS4XJRE274M4Z1TM7V Teacher\nKilele Junior School (fictional)\nSettings\nSign out\nAccess denied\n\nThis learner is not in your classes.\n\nThe attempt has been logged. If you have a legitimate reason to open this record (for ex"
+   "info": "403 01M8GWGMWK262XMXJ7R6QP3GMK Teacher\nKilele Junior School (fictional)\nSettings\nSign out\nAccess denied\n\nThis learner is not in your classes.\n\nThe attempt has been logged. If you have a legitimate reason to open this record (for ex"
   },
   {
    "name": "denied page does not reveal the learner name or number",
@@ -341,7 +341,7 @@
   {
    "name": "print: /dashboard hides navigation, keeps the synthetic-data notice, fits the page",
    "pass": true,
-   "info": "{\"side\":\"none\",\"tab\":\"none\",\"banner\":\"block\",\"sw\":795,\"iw\":794,\"bg\":\"rgb(255, 255, 255)\"}"
+   "info": "{\"side\":\"none\",\"tab\":\"none\",\"banner\":\"block\",\"sw\":794,\"iw\":794,\"bg\":\"rgb(255, 255, 255)\"}"
   },
   {
    "name": "print: /rules hides navigation, keeps the synthetic-data notice, fits the page",

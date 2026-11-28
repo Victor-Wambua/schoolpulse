@@ -248,6 +248,10 @@ main:focus{outline:none}
  a{color:#000!important;text-decoration:none}
  .why{background:#fff!important;border:1px solid #888}
  svg.chart{max-width:100%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>*{min-width:0}
+ .bar{grid-template-columns:96px minmax(0,1fr) 64px}
+ .main,.card{overflow-wrap:anywhere}
+ body{overflow-x:hidden}
  .bar i{background:#444!important;print-color-adjust:exact}.bar div{background:#ddd!important}
 }
 input:not([type]),input[type=number],input[type=tel],input[type=file]{width:100%;min-height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:8px 12px;background:var(--surface)}

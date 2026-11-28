@@ -121,3 +121,8 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--brand)}
 
 .i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sim label span{white-space:nowrap}
+
+/* UX review round 2: sticky attendance counts, collapsible flag detail on phones */
+.rollbar{position:sticky;top:0;z-index:6;background:var(--surface);margin:-16px -16px 8px;padding:10px 16px;border-bottom:1px solid var(--rule)}
+details.why>summary{cursor:pointer;min-height:44px;padding:6px 0}
+details.why[open] .when-closed{display:none}

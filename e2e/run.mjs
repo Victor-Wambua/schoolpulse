@@ -5,6 +5,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runA11y } from './a11y.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4440;
@@ -16,6 +17,7 @@ const env = { ...process.env, DB_CONNECTION: 'sqlite', DB_DATABASE: DB, APP_ENV:
 const macCache = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
 const exe = process.env.CHROMIUM || (fs.existsSync(macCache) ? macCache : chromium.executablePath());
 
+const states = {};
 const results = [];
 const consoleErrors = [];
 const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info: String(info) }); console.log(cond ? 'PASS' : 'FAIL', name, cond ? '' : info); };
@@ -165,7 +167,7 @@ try {
 
   // ------------------------------------------------------------------ J2 counsellor on desktop: case lifecycle
   [c, p] = await ctx(false);
-  await login(p, 'counsellor@kilele.test');
+  await login(p, 'counsellor@kilele.test'); states.counsellor = await c.storageState();
   ok('counsellor: signs in with TOTP', p.url().includes('/review'), p.url());
   await p.goto(BASE + '/review?rule=R3');
   await shot(p, 'light-desktop-review');
@@ -205,7 +207,7 @@ try {
 
   // ------------------------------------------------------------------ J3 guardian on a phone: own child only
   [c, p] = await ctx(true);
-  await login(p, 'guardian1@kilele.test', false);
+  await login(p, 'guardian1@kilele.test', false); states.guardian = await c.storageState();
   ok('guardian: signs in without TOTP and lands on the family home', p.url().endsWith('/family/home'), p.url());
   await shot(p, 'light-mobile-home');
   await noHScroll(p, 'Guardian home');
@@ -238,7 +240,7 @@ try {
 
   // ------------------------------------------------------------------ J4 head on desktop: dashboard, rules, reports
   [c, p] = await ctx(false);
-  await login(p, 'head@kilele.test');
+  await login(p, 'head@kilele.test'); states.head = await c.storageState();
   ok('head: lands on dashboard', p.url().endsWith('/dashboard'));
   await shot(p, 'light-desktop-dashboard');
   ok('dashboard: aggregates only, no learner names', !/Imani|Kamau|Zawadi|Baraka|Neema/.test(await p.locator('main').innerText()));
@@ -259,7 +261,7 @@ try {
 
   // ------------------------------------------------------------------ J5 DPO: access log shows the break-glass
   [c, p] = await ctx(false);
-  await login(p, 'admin@kilele.test');
+  await login(p, 'admin@kilele.test'); states.admin = await c.storageState();
   await p.goto(BASE + '/privacy/log?f=break_glass');
   await shot(p, 'light-desktop-privacy');
   ok('DPO: access log lists the break-glass entry with its reason', (await p.content()).includes('Safeguarding concern raised by another teacher today'));
@@ -271,6 +273,7 @@ try {
   await c.close();
 
   // ------------------------------------------------------------------ extra screens + dark mode captures
+  states.teacher = mwState;
   [c, p] = await ctx(false, 'dark', mwState); // reuse the signed-in session: a TOTP code can only be used once
   for (const [u, n] of [['/today', 'today'], ['/review', 'review'], [`/students/${absentPid}`, 'student'], ['/cases', 'cases'], ['/attendance?date=' + lastWeekday, 'attendance']]) {
     await p.goto(BASE + u); await shot(p, `dark-desktop-${n}`);
@@ -289,6 +292,8 @@ try {
     await p.goto(BASE + u); await shot(p, `light-mobile-${n}`); await noHScroll(p, n);
   }
   await c.close();
+
+  await runA11y({ browser, BASE, ok, states, sql, art, PW });
 
   // ------------------------------------------------------------------ CSRF and headers (real HTTP)
   const noToken = await fetch(`${BASE}/login`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'email=a@b.test&password=x' });

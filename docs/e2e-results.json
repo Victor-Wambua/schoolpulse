@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-11-27T12:52:54.695Z",
- "passed": 59,
+ "ran_at": "2026-11-28T10:44:53.255Z",
+ "passed": 73,
  "failed": 0,
  "results": [
   {
@@ -31,7 +31,7 @@
   {
    "name": "attendance: register taken and submitted in under 30 s (phone viewport, scripted taps)",
    "pass": true,
-   "info": "0.46 s"
+   "info": "0.447 s"
   },
   {
    "name": "attendance: confirmation mentions guardian consent rule",
@@ -96,7 +96,7 @@
   {
    "name": "object-level scope: teacher opening another class learner gets 403 \"Access denied\"",
    "pass": true,
-   "info": "403 01M8EH160EC0EQ32XF7Y9QWEFX Teacher\nKilele Junior School (fictional)\nSettings\nSign out\nAccess denied\n\nThis learner is not in your classes.\n\nThe attempt has been logged. If you have a legitimate reason to open this record (for ex"
+   "info": "403 01M8GW1CCS4XJRE274M4Z1TM7V Teacher\nKilele Junior School (fictional)\nSettings\nSign out\nAccess denied\n\nThis learner is not in your classes.\n\nThe attempt has been logged. If you have a legitimate reason to open this record (for ex"
   },
   {
    "name": "denied page does not reveal the learner name or number",
@@ -277,6 +277,76 @@
    "name": "mobile: no horizontal page scroll on cases",
    "pass": true,
    "info": "scrollWidth 390 > 390"
+  },
+  {
+   "name": "axe-core: no violations on 104 screen renders (5 roles, 375 and 1280 px, light and dark)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "keyboard: first Tab reaches the skip link and it is visible",
+   "pass": true,
+   "info": "{\"tag\":\"A\",\"text\":\"Skip to content\",\"cls\":\"skip\",\"inMain\":false,\"outline\":true,\"inDialog\":false}"
+  },
+  {
+   "name": "keyboard: skip link moves focus into the main content",
+   "pass": true,
+   "info": "{\"tag\":\"A\",\"text\":\"Settings\",\"cls\":\"btn sm ghost\",\"inMain\":true,\"outline\":true,\"inDialog\":false}"
+  },
+  {
+   "name": "keyboard: every focused control shows a visible focus outline",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "name": "keyboard: attendance status toggles with Enter and the live count updates",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "name": "attendance: present/late/absent counts bar is sticky while scrolling",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "keyboard: choosing a rule with the keyboard does not reload the page",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "keyboard: Enter applies the rule filter",
+   "pass": true,
+   "info": "http://127.0.0.1:4440/review?rule=R1"
+  },
+  {
+   "name": "keyboard: dialog opens and focus moves inside it",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "keyboard: Tab never reaches the page behind an open modal dialog",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "keyboard: Escape closes the dialog and focus returns to the button that opened it",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "print: /reports/run hides navigation, keeps the synthetic-data notice, fits the page",
+   "pass": true,
+   "info": "{\"side\":\"none\",\"tab\":\"none\",\"banner\":\"block\",\"sw\":794,\"iw\":794,\"bg\":\"rgb(255, 255, 255)\"}"
+  },
+  {
+   "name": "print: /dashboard hides navigation, keeps the synthetic-data notice, fits the page",
+   "pass": true,
+   "info": "{\"side\":\"none\",\"tab\":\"none\",\"banner\":\"block\",\"sw\":795,\"iw\":794,\"bg\":\"rgb(255, 255, 255)\"}"
+  },
+  {
+   "name": "print: /rules hides navigation, keeps the synthetic-data notice, fits the page",
+   "pass": true,
+   "info": "{\"side\":\"none\",\"tab\":\"none\",\"banner\":\"block\",\"sw\":794,\"iw\":794,\"bg\":\"rgb(255, 255, 255)\"}"
   },
   {
    "name": "CSRF: a POST without a token is rejected (419)",

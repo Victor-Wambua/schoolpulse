@@ -5,8 +5,8 @@ Build under test: local repository HEAD, synthetic data only. **Not production r
 ## Executed results
 | Check | Result |
 |---|---|
-| Pest (unit + feature) | 188 tests, 2,187 assertions, all passed (about 10 s) |
-| Browser journeys (Playwright, Chromium) | 59 checks passed, 0 failed, 0 console errors (`docs/e2e-results.json`) |
+| Pest (unit + feature) | 195 tests, 2,214 assertions, all passed (about 10 s) |
+| Browser journeys (Playwright, Chromium) | 73 checks passed, 0 failed, 0 console errors (`docs/e2e-results.json`) |
 | Larastan level 5 | 0 errors |
 | Pint | clean |
 | composer audit / npm audit | no advisories / 0 vulnerabilities |

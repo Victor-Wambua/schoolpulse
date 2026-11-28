@@ -16,12 +16,12 @@ The e2e script seeds a fresh synthetic database, starts PHP's built-in server wi
 ## Results (last run)
 | Check | Result |
 |---|---|
-| Pest | 188 tests, 2,187 assertions, 188 passed (about 10 s) |
+| Pest | 195 tests, 2,214 assertions, 195 passed (about 10 s) |
 | Larastan level 5 | 0 errors |
 | Pint | clean |
 | composer audit | no advisories |
 | npm audit | 0 vulnerabilities |
-| Browser journeys | 59 checks passed, 0 failed, 0 console errors (`docs/e2e-results.json`) |
+| Browser journeys | 73 checks passed, 0 failed, 0 console errors (`docs/e2e-results.json`) |
 | Coverage | not measured (no coverage driver) |
 
 ## What the suites cover
